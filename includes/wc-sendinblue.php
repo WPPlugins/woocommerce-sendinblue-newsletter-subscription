@@ -637,6 +637,7 @@ class WC_Sendinblue {
                     'ws_smtp_enable' => 'yes',
                     'ws_email_templates_enable' => 'no',
                     'ws_sms_enable' => 'no',
+                    'ws_marketingauto_enable' => 'no', // BG20190425
                 );
                 update_option('wc_sendinblue_settings', $customizations);
 

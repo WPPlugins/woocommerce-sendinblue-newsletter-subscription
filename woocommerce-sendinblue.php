@@ -41,22 +41,22 @@ if ( !is_plugin_active( 'woocommerce/woocommerce.php' ) )
 // WC version check
 if ( version_compare( get_option( 'woocommerce_db_version' ), '2.1', '<' ) ) {
 
-	function woocommerce_sendinblue_outdated_version_notice() {
+    function woocommerce_sendinblue_outdated_version_notice() {
 
-		$message = sprintf(
-			__( '%sWooCommerce SendinBlue is inactive.%s This version requires WooCommerce 2.1 or newer. Please %supdate WooCommerce to version 2.1 or newer%s', 'wc_sendinblue' ),
-			'<strong>',
-			'</strong>',
-			'<a href="' . admin_url( 'plugins.php' ) . '">',
-			'&nbsp;&raquo;</a>'
-		);
+        $message = sprintf(
+            __( '%sWooCommerce SendinBlue is inactive.%s This version requires WooCommerce 2.1 or newer. Please %supdate WooCommerce to version 2.1 or newer%s', 'wc_sendinblue' ),
+            '<strong>',
+            '</strong>',
+            '<a href="' . admin_url( 'plugins.php' ) . '">',
+            '&nbsp;&raquo;</a>'
+        );
 
-		echo sprintf( '<div class="error"><p>%s</p></div>', $message );
-	}
+        echo sprintf( '<div class="error"><p>%s</p></div>', $message );
+    }
 
-	add_action( 'admin_notices', 'woocommerce_sendinblue_outdated_version_notice' );
+    add_action( 'admin_notices', 'woocommerce_sendinblue_outdated_version_notice' );
 
-	return;
+    return;
 }
 
 if(!class_exists('WC_Sendinblue_Integration')) {
@@ -109,6 +109,12 @@ if(!class_exists('WC_Sendinblue_Integration')) {
 
         /** email template of sendinblue when send order email */
         public static $order_template_sib;
+        
+        /**
+         * Vars for marketing automation tracking data  BG20190428
+         */
+        public $tracking_event_type;
+        public $tracking_event_data;
 
         /**
          * Initializes the plugin
@@ -189,6 +195,25 @@ if(!class_exists('WC_Sendinblue_Integration')) {
             // get order info from $arg when get started sending woo emails
             add_action('woocommerce_before_template_part', array($this, 'ws_before_template_part'),10,4);//$template_name, $template_path, $located, $args );)
 
+            
+            // Marketing automation events hooks start BG20190425
+            add_action( 'wp_head', array( $this, 'install_ma_script' ) );
+            add_action( 'wp_head', array( $this, 'install_ma_event_listeners' ) );
+            // adding items to cart
+            add_action( 'woocommerce_add_to_cart', array( $this, 'ws_add_to_cart' ), 10, 6 ); // with params
+            // fires on changes in cart qouantities (work with change to 0)
+            add_action( 'woocommerce_update_cart_action_cart_updated', array( $this, 'ws_update_cart_action_cart_updated' ), 10, 1 ); 
+            add_action( 'woocommerce_cart_item_removed', array( $this, 'ws_cart_item_removed' ), 10, 2 );
+            add_action( 'woocommerce_cart_item_restored', array( $this, 'ws_cart_item_restored' ), 10, 2 );
+            add_action( 'woocommerce_thankyou', array( $this, 'ws_checkout_completed' ) );          
+            // cart data rendering
+            add_action( 'wp_footer', array( $this, 'ws_cart_custom_fragment_load' ) );
+            add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'ws_cart_custom_fragment'), 10, 1 );
+            // identification for logged in user
+            add_action( 'wp_login', array( $this, 'set_email_id_cookie' ));
+            // Marketing automation events hooks end
+
+            
             /**
              * hook wp_mail to send transactional emails
              */
@@ -544,8 +569,8 @@ if(!class_exists('WC_Sendinblue_Integration')) {
 
             }
         }
-	
-	   function maybe_add_checkout_fields($checkout_fields)
+    
+       function maybe_add_checkout_fields($checkout_fields)
         {
             $display_location = isset($this->customizations['ws_opt_checkbox_location']) ? $this->customizations['ws_opt_checkbox_location'] : '';
 
@@ -955,6 +980,315 @@ if(!class_exists('WC_Sendinblue_Integration')) {
                 echo '<div class="error"><p>'.__('You cannot to use SendinBlue SMTP now because wp_mail has been declared by another process or plugin. ', 'ninja_forms_sib') . '</p></div>';
             }
         }
+        
+
+
+
+
+        
+
+        // Marketing automation fn start BG201904
+        /**
+         * Install marketing automation script in header
+         */
+        public function install_ma_script() {
+            if ($this->checkWpPlugin() == true) { return; }
+            
+            $general_settings = get_option('ws_main_option');
+            if (isset($general_settings['ma_key'])) {
+                 $ma_key = $general_settings['ma_key'];
+                 if ($ma_key != '') {
+                    if ($this->customizations['ws_marketingauto_enable'] == 'yes') {
+                        $output = '<!-- MA by SendinBlue WooCommerce integration -->
+                            <script type="text/javascript">
+                                (function() {window.sib ={equeue:[],client_key:"'. $ma_key .'"};';
+                                if ( $found_email_id = $this->get_email_id() ) {
+                                    $output .= 'window.sib.email_id = "' . $found_email_id . '";';
+                                }                               
+                                $output .= 'window.sendinblue = {}; for (var j = [\'track\', \'identify\', \'trackLink\', \'page\'], i = 0; i < j.length; i++) { (function(k) { window.sendinblue[k] = function() { var arg = Array.prototype.slice.call(arguments); (window.sib[k] || function() { var t = {}; t[k] = arg; window.sib.equeue.push(t);})(arg[0], arg[1], arg[2]);};})(j[i]);}var n = document.createElement("script"),i = document.getElementsByTagName("script")[0]; n.type = "text/javascript", n.id = "sendinblue-js", n.async = !0, n.src = "https://sibautomation.com/sa.js?key=" + window.sib.client_key, i.parentNode.insertBefore(n, i), window.sendinblue.page();})();
+                            </script>';
+                        echo $output;
+                    }                   
+                }
+            }
+        }
+        /**
+         * Helper fn for install_ma_script (Install marketing automation script in header)
+         */
+        public function checkWpPlugin() {
+            $wp_plugin_options = get_option('sib_home_option');
+            if (isset($wp_plugin_options) && is_array($wp_plugin_options)) {
+                if (isset($wp_plugin_options['activate_ma'])) {
+                    if ($wp_plugin_options['activate_ma'] == 'yes') { return true; }
+                }
+            }
+            return false;
+        }
+        /**
+         * Add events submiting JS
+         */
+        public function install_ma_event_listeners(){
+            ?>
+            <!-- SendinBlue Marketing automation start -->
+            <script type="text/javascript">
+                var tracking_event_type = '';
+                var tracking_event_data = '';
+                var ws_disable_next_event_cart_deleted = 0; <?php // cart is deleted on purchase but for this we do not want event cart_deleted to be triggered ?>
+                
+                function ws_ma_submit_event(submit_tracking_event_type, submit_tracking_event_data) {
+                    sendinblue.track(submit_tracking_event_type, {}, JSON.parse(submit_tracking_event_data));
+                }
+                <?php // shop page ?>
+                jQuery(function($) { 
+                    $(document.body) 
+                        .on("added_to_cart", function (event, fragments, hash, button) { <?php // handle add to cart button ?>
+                            ws_ma_submit_event(fragments.tracking_event_type, fragments.tracking_event_data);
+                        })
+                        .on("removed_from_cart", function (event, fragments, hash, button) { <?php // handle remove from cart in mini-cart ?>
+                            ws_ma_submit_event(fragments.tracking_event_type, fragments.tracking_event_data);
+                        });
+                });
+                <?php // cart page ?>
+                jQuery(function($) { 
+                    $(document.body).on("wc_fragments_refreshed", function () {
+                        if (ws_disable_next_event_cart_deleted == 1) {
+                            // cart is deleted because order is completed
+                            ws_disable_next_event_cart_deleted = 0;
+                        } else {
+                            tracking_event_type = $("#ws_ma_event_type").attr("data-ws_ma_event_type_data");
+                            tracking_event_data = $("#ws_ma_event_data").attr("data-ws_ma_event_data_data");
+                            ws_ma_submit_event(tracking_event_type, tracking_event_data);
+                        }
+                    });
+                });
+            </script>
+            <!-- SendinBlue Marketing automation end -->
+            <?php
+        }
+        
+        /**
+         * Cart update/change event hooks
+         */     
+        public function ws_add_to_cart($cart_item_key, $product_id, $quantity, $variation_id, $variation, $cart_item_data) {
+            // additional actions if needed... 
+            $this->ws_cart_updated();
+        } 
+        public function ws_update_cart_action_cart_updated($cart_updated) {
+            $this->ws_cart_updated();
+        } 
+        public function ws_cart_item_removed($cart_item_key, $caller_this) {
+            $this->ws_cart_updated();
+        }
+        public function ws_cart_item_restored($cart_item, $caller_this) {
+            $this->ws_cart_updated();
+        }
+        /**
+         * Cart updated/changed 
+         */
+        public function ws_cart_updated() {
+            if (is_ajax()) {
+                // JS + ajax will do event tracking through fragments
+            } else {
+                // prepare data 
+                $this->load_tracking_data_cart();
+                $email_id = $this->get_email_id();
+                // prepare entire code (beside all casees when "ajax add to cart" is disabled this is code is used for single page item add button when "ajax add to cart" is enabled)
+                $code = $this->build_event_code('track', $this->tracking_event_type, $email_id, $this->tracking_event_data);    
+                wc_enqueue_js( $code );
+            }
+        }
+        /**
+         * Cart fragments helping fns
+         */
+        function ws_cart_custom_fragment_load() {
+            echo '<input id="ws_ma_event_type" type="hidden" style="display: none" />';
+            echo '<input id="ws_ma_event_data" type="hidden" style="display: none" />';
+        }
+        function ws_cart_custom_fragment( $cart_fragments ) {
+            $this->load_tracking_data_cart();
+            // for events without fragments in parmeters - fragments transfered over html
+            $cart_fragments['#ws_ma_event_type']= '<input id="ws_ma_event_type" type="hidden" style="display: none" data-ws_ma_event_type_data="' . $this->tracking_event_type . '" />';
+            $cart_fragments['#ws_ma_event_data']= "<input id='ws_ma_event_data' type='hidden' style='display: none' data-ws_ma_event_data_data='" . $this->tracking_event_data . "' />";
+            // for events with fragments in parmeters
+            $cart_fragments['tracking_event_type'] = $this->tracking_event_type;
+            $cart_fragments['tracking_event_data'] = $this->tracking_event_data;
+            return $cart_fragments;
+        }
+        /**
+         * Event checkout completed 
+         */
+        public function ws_checkout_completed($order_id) {
+            $this->load_tracking_data_order($order_id);
+            $email_id = $this->get_email_id();
+            
+            $code = $this->build_event_code('track', $this->tracking_event_type, $email_id, $this->tracking_event_data, 'ws_disable_next_event_cart_deleted = 1;');
+            wc_enqueue_js( $code );
+        }
+
+        /**
+         * Get specific data from cart formated according to trackin needs 
+         */
+        public function load_tracking_data_cart() {
+            $data = new stdClass;
+            if (WC()->cart->is_empty()) {
+                $this->tracking_event_type = 'cart_deleted';
+                $data->id = $this->get_wc_cart_id(); 
+            } else {
+                $this->tracking_event_type = 'cart_updated';
+                $data->id = $this->get_wc_cart_id();
+
+                $data->data = new stdClass;
+                $cartitems = WC()->cart->get_cart();
+                $totals = WC()->cart->get_totals();
+                $data->data->affiliation = get_bloginfo( 'name' ); 
+                $data->data->subtotal = (int) $totals['subtotal'];
+                $data->data->discount = $totals['discount_total'];
+                $data->data->shipping = (int) $totals['shipping_total'];
+                $data->data->total_before_tax = (int) $totals['cart_contents_total'];    
+                $data->data->tax = $totals['total_tax'];
+                $data->data->total = (int) $totals['total'];
+                $data->data->currency = get_woocommerce_currency();
+                $data->data->url = wc_get_cart_url();
+                $data->data->checkouturl = wc_get_checkout_url();
+                
+                $data->data->items = array();
+                foreach ($cartitems as $key => $cartitem) {
+                    // $cartitem => array, $cartitem['data'] => class [ (WC_Product_Simple extends WC_Product) OR (WC_Product_Variation extends WC_Product_Simple)]
+                    $item = new stdClass;
+                    $item->name = $cartitem['data']->get_title();
+                    $item->sku = $cartitem['data']->get_sku(); 
+                    $item->id = $cartitem['product_id'];
+                    $cats_array = wp_get_post_terms($item->id, 'product_cat', array('fields' => 'names'));  
+                    $item->category = implode(',', $cats_array);
+                    $item->variant_id = $cartitem['variation_id']; 
+                    $item->variant_name = implode(',', $cartitem['variation']); 
+                    $item->price = $cartitem['line_total'];  
+                    $item->quantity = $cartitem['quantity']; 
+                    $image_full = $cartitem['data']->get_image('woocommerce_single');
+                    $dom = new DOMDocument;
+                    @$dom->loadHTML($image_full);
+                    $nodelist = $dom->getElementsByTagName('img');
+                    foreach ($nodelist as $node) { $item->image = $node->getAttribute('src'); }
+                    $item->url = $cartitem['data']->get_permalink(); 
+                    array_push($data->data->items, $item);
+                }
+                                        
+            }
+            $this->tracking_event_data = json_encode($data, JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_APOS | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        }
+        /**
+         * Get specific data from order formated according to tracking needs
+         */
+        public function load_tracking_data_order($order_id) {
+            $this->tracking_event_type = 'order_completed';
+
+            $order = wc_get_order( $order_id );
+            
+            $data = new stdClass;
+            $data->id = $this->get_wc_cart_id();
+            
+            $data->data = new stdClass;
+            $data->data->id = $order->get_order_number();
+            $data->data->affiliation = get_bloginfo( 'name' ); // site name is ok?
+            $data->data->date = $order->get_date_created()->date(DATE_ATOM);
+            $data->data->subtotal = (int) $order->get_subtotal();
+            $data->data->discount = $order->get_total_discount();
+            $data->data->shipping = (int) $order->get_shipping_total();
+            $data->data->total_before_tax = (int) ($data->data->subtotal - $data->data->discount);  
+            $data->data->tax = (int) $order->get_total_tax();
+            $data->data->revenue = (int) $order->get_total(); 
+            $data->data->currency = $order->get_currency();
+            $data->data->url = $order->get_checkout_order_received_url();
+            
+            $data->data->shipping_address = new stdClass;
+            $data->data->shipping_address->firstname = $order->get_shipping_first_name();
+            $data->data->shipping_address->lastname = $order->get_shipping_last_name();
+            $data->data->shipping_address->company = $order->get_shipping_company();
+            $data->data->shipping_address->phone = ""; // does not exist, so just empty value
+            $data->data->shipping_address->address1 = $order->get_shipping_address_1();
+            $data->data->shipping_address->address2 = $order->get_shipping_address_2();
+            $data->data->shipping_address->city = $order->get_shipping_city();
+            $data->data->shipping_address->country = $order->get_shipping_country();
+            $data->data->shipping_address->state = $order->get_shipping_state();
+            $data->data->shipping_address->zipcode = $order->get_shipping_postcode();
+            
+            $data->data->billing_address = new stdClass;
+            $data->data->billing_address->firstname = $order->get_billing_first_name();
+            $data->data->billing_address->lastname = $order->get_billing_last_name();
+            $data->data->billing_address->company = $order->get_billing_company();
+            $data->data->billing_address->phone = $order->get_billing_phone();
+            $data->data->billing_address->address1 = $order->get_billing_address_1();
+            $data->data->billing_address->address2 = $order->get_billing_address_2();
+            $data->data->billing_address->city = $order->get_billing_city();
+            $data->data->billing_address->country = $order->get_billing_country();
+            $data->data->billing_address->state = $order->get_billing_state();
+            $data->data->billing_address->zipcode = $order->get_billing_postcode();
+
+            $data->data->items = array();
+            foreach ($order->get_items() as $item_key => $orderitem ) {
+                //$orderitem => class WC_Order_Item_Product extends WC_Order_Item
+                $product = wc_get_product($orderitem->get_product_id()); // class WC_Product
+
+                $item = new stdClass;   
+                $item->name = $orderitem->get_name(); // woo automatically add variants
+                $item->sku = $product->get_sku(); 
+                // $item->id = $orderitem->get_id(); //  id of the item in order 
+                $item->id = $orderitem->get_product_id();
+                $cats_array = wp_get_post_terms($item->id, 'product_cat', array('fields' => 'names'));  
+                $item->category = implode(',', $cats_array);
+                $item->variant_id = $orderitem->get_variation_id(); 
+                $variation = new WC_Product_Variation( $item->variant_id );
+                $attributes = $variation->get_attributes();
+                $item->variant_name = $item->variant_name = implode(',', $attributes);
+                $item->price = (int) $orderitem->get_total(); 
+                $item->quantity = (int) $orderitem->get_quantity(); 
+                $image_full = $product->get_image('woocommerce_single');
+                $dom = new DOMDocument;
+                @$dom->loadHTML($image_full);
+                $nodelist = $dom->getElementsByTagName('img');
+                foreach ($nodelist as $node) { $item->image = $node->getAttribute('src'); }
+                $item->url = $product->get_permalink(); 
+                array_push($data->data->items, $item);
+            }
+
+            $this->tracking_event_data = json_encode($data, JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_APOS | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        }
+            
+        /**
+         * Helper fns
+         */     
+        public function build_event_code($method, $event, $email_id, $data, $prefix = '') {
+            return sprintf( $prefix . 'sendinblue.%s("%s",{"email":"' . $email_id . '"}, %s);', $method, $event, $data );
+        }
+        public function set_email_id_cookie() {
+            $current_user = wp_get_current_user();
+            if ($current_user->ID == 0) { // try to find in cookies
+                setcookie("email_id",$_COOKIE['email_id'] = $current_user->user_email, time() + 86400, "/");    
+            }
+        }
+        public function get_email_id() {
+            $found_email_id = '';
+            $current_user = wp_get_current_user();
+            if ($current_user->ID == 0) { // try to find in cookies
+                if (isset($_COOKIE['email_id']) && $_COOKIE['email_id'] != '') {
+                    $found_email_id = $_COOKIE['email_id'];         
+                }
+            } else {
+                $found_email_id = $current_user->user_email;
+            }
+            return $found_email_id;         
+        }
+        public function get_wc_cart_id() {
+            $cookie_id = 'wp_woocommerce_session_';
+            $cart_id = '';
+            foreach ($_COOKIE as $key => $val) {
+                if (strpos($key, $cookie_id) !== false) { $cart_id = $key; }
+            }
+            return $cart_id;
+        }
+
+        // Marketing automation fn end  
+        
     }
 
     /**

@@ -178,3 +178,8 @@ If you need some assistance, please post an issue in the “Support” tab or se
 
 = 1.2.11 =
 * Double opt-in compatibility with NTL
+
+= 1.2.12 =
+* The plugin now includes an abandoned cart tracking feature.
+* Once the feature is activated in the plugin, clients only have to set up their workflow.
+* Without any technical implementation - using the detailed abandoned cart template.

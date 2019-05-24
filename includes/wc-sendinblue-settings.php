@@ -19,6 +19,9 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
     public static $wc_emails_enabled;
 
     public $customizations;
+    
+    public $ma_status = 'disabled';
+    
     /**
      * Add various admin hooks/filters
      *
@@ -71,7 +74,9 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
         //add_action('woocommerce_settings_ws_email_campaign_follow_contacts_end',  array($this, 'ws_email_campaign_follow_contacts'));
         //add_action('woocommerce_settings_ws_email_campaign_send_after',  array($this, 'ws_email_campaign_send'));
         add_action('woocommerce_settings_ws_sms_campaign_send_end',  array($this, 'ws_sms_campaign_send'));
-
+    
+        // Custom action for marketing automation section // BG20190425
+        add_action('woocommerce_settings_ws_marketingauto_enable_note_after',  array($this, 'ws_marketingauto_enable_note'));
 
     }
 
@@ -88,6 +93,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                 'email_options' => __('Email Options', 'wc_sendinblue'),
                 'sms_options' => __('SMS Options', 'wc_sendinblue'),
                 'campaigns' => __('SMS Campaign', 'wc_sendinblue'),
+                'marketingauto' => __('Marketing automation', 'wc_sendinblue'), // BG20190425
             );
         }else{
             return null;
@@ -594,7 +600,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                         'title'    => __( 'Templates', 'wc_sendinblue' ),
                         'id'       => 'ws_email_templates_enable',
                         'default'  => 'no',
-                        'class'			=> 'ws_sms_send',
+                        'class'         => 'ws_sms_send',
                         'type'     => 'radio',
                         'options'  => array(
                             'no'  => __( 'WooCommerce', 'wc_sendinblue' ),
@@ -684,7 +690,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                     ),
                     array(
                         'id'       => 'ws_sms_sender_after',
-                        'class'			=> 'input-text regular-input ws_sms_sender',
+                        'class'         => 'input-text regular-input ws_sms_sender',
                         'title'    => __( 'Sender', 'wc_sendinblue' ),
                         'desc_tip' => __( 'This field allows you to customize the SMS sender. The number of characters is limited to 11 alphanumeric characters. You can\'t configure your Sender with a phone number.', 'wc_sendinblue' ),
                         'type'     => 'text',
@@ -717,7 +723,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                     ),
                     array(
                         'id'       => 'ws_sms_sender_shipment',
-                        'class'			=> 'input-text regular-input ws_sms_sender',
+                        'class'         => 'input-text regular-input ws_sms_sender',
                         'title'    => __( 'Sender', 'wc_sendinblue' ),
                         'desc_tip' => __( 'This field allows you to customize the SMS sender. The number of characters is limited to 11 alphanumeric characters. You can\'t configure your Sender with a phone number.', 'wc_sendinblue' ),
                         'type'     => 'text',
@@ -757,14 +763,14 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                     ),
                     array(
                         'id'       => 'ws_sms_credits_notify_email',
-                        'class'			=> 'input-text regular-input ws_sms_credits',
+                        'class'         => 'input-text regular-input ws_sms_credits',
                         'title'    => __( 'Email', 'wc_sendinblue' ),
                         'type'     => 'email',
                         'custom_attributes'=> array('required'=>'true'),
                     ),
                     array(
                         'id'       => 'ws_sms_credits_limit',
-                        'class'			=> 'input-text regular-input ws_sms_credits',
+                        'class'         => 'input-text regular-input ws_sms_credits',
                         'title'    => __( 'Limit', 'wc_sendinblue' ),
                         'desc_tip' => __( 'Alert threshold for remaining credits', 'wc_sendinblue' ),
                         'type'     => 'number',
@@ -787,7 +793,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                         'title'    => __( 'To', 'wc_sendinblue' ),
                         'id'       => 'ws_sms_send_to',
                         'default'  => 'single',
-                        'class'			=> 'ws_sms_send_to',
+                        'class'         => 'ws_sms_send_to',
                         'type'     => 'radio',
                         'options'  => array(
                             'single'       => __( 'A single contact', 'wc_sendinblue' ),
@@ -805,7 +811,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                     ),
                     array(
                         'id'       => 'ws_sms_single_campaign',
-                        'class'			=> 'input-text regular-input ws_sms_single',
+                        'class'         => 'input-text regular-input ws_sms_single',
                         'title'    => __( 'Contact\'s Phone Number', 'wc_sendinblue' ),
                         'desc_tip' => __( 'The phone number should be entered without spaces and include the country code prefix. In this example: 0033663309741, 0033 is the prefix for France and 06 63 30 97 41 is the mobile number.', 'wc_sendinblue' ),
                         'type'     => 'text',
@@ -813,7 +819,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                     ),
                     array(
                         'id'       => 'ws_sms_sender_campaign',
-                        'class'			=> 'input-text regular-input ws_sms_sender',
+                        'class'         => 'input-text regular-input ws_sms_sender',
                         'title'    => __( 'Sender', 'wc_sendinblue' ),
                         'desc_tip' => __( 'Use this field to customize your SMS sender. This field is limited to 11 alphanumeric characters and cannot contain a phone number. ', 'wc_sendinblue' ),
                         'type'     => 'text',
@@ -845,6 +851,34 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
 
         );
 
+        // BG20190425
+        $this->ma_status = WC_Sendinblue_API::get_ma_status();
+        $maArray = array();
+        if ($this->ma_status == 'enabled') {
+            $maArray = array(
+                'id' => 'ws_marketingauto_enable',
+                'title' => __( 'Enable/Disable', 'wc_sendinblue' ),
+                'type' => 'checkbox',
+                'desc' => __( 'Enable SendinBlue Marketing automation', 'wc_sendinblue' ),
+                'default' => 'no',
+                'desc_tip' => __( 'Check this box if you want to use SendinBlue Automation to track your website activity.', 'wc_sendinblue' ),
+            );
+        } else {
+            $GLOBALS['hide_save_button'] = true;
+        }
+        $settings['marketingauto'] = array(
+            array(
+                'title' => __( 'SendinBlue Marketing automation', 'wc_sendinblue' ),
+                'type'  => 'title',
+            ),
+            $maArray,
+            array( 
+                'id'       => 'ws_marketingauto_enable_note',
+                'type' => 'sectionend' 
+            ),
+        );
+
+
         $current_section = isset( $GLOBALS['current_section'] ) ? $GLOBALS['current_section'] : 'general';
 
         $current_tab = $GLOBALS['_GET']['tab'];
@@ -869,6 +903,14 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
             wc_enqueue_js( $code );
         }
     }
+
+    public function ws_marketingauto_enable_note() {
+        if ($this->ma_status == 'disabled') { ?>
+            <div class="sib-ma-alert sib-ma-disabled alert alert-danger" role="alert"><?php esc_attr_e( 'To activate Marketing Automation, please go to your SendinBlue\'s account or contact us at contact@sendinblue.com', 'wc_sendinblue' ); ?></div>
+        <?php }
+    }
+
+
     /**
      * Statistics on general options
      */

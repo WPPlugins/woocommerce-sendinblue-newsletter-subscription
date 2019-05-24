@@ -148,6 +148,32 @@ class WC_Sendinblue_API
 
     }
 
+
+    // BG20190425
+    /** Get smtp status with MA */
+    public static function get_ma_status() {
+        $general_settings = get_option('ws_main_option');
+        $access_key = isset($general_settings['access_key']) ? $general_settings['access_key'] : '';
+        $mailin = new Mailin_Woo(WC_Sendinblue::sendinblue_api_url, $access_key);
+        $response = $mailin->get_smtp_details(); // this fn returns MA status together with SMTP 
+        $status = 'disabled';
+        if ( 'success' == $response['code'] ) {
+            // get Marketing Automation API key.
+            if ( isset( $response['data']['marketing_automation'] ) && '1' == $response['data']['marketing_automation']['enabled'] ) {
+                $ma_key = $response['data']['marketing_automation']['key'];
+                
+            } else {
+                $ma_key = '';
+            }
+            $general_settings = get_option( 'ws_main_option', array() );
+            $general_settings['ma_key'] = $ma_key;
+            update_option( 'ws_main_option', $general_settings );
+            if ($ma_key != '') { $status = 'enabled'; }
+        }
+        return $status;
+    }
+
+
     /**
      * sync wp users to contact list
      * @param $info - user's attributes
