@@ -1,4 +1,4 @@
-﻿=== WooCommerce - SendinBlue Add-on ===
+=== WooCommerce - SendinBlue Add-on ===
 Contributors: neeraj_slit
 Tags: woocommerce email, woocommerce SMS, woocommerce text message, woocommerce sendinblue, ecommerce email confirmation, ecommerce sms confirmation, ecommerce statistics, woocommerce Add-on, confirmation emails, confirmation text message, email autoresponder 
 Requires at least: 4.3.1
@@ -183,3 +183,6 @@ If you need some assistance, please post an issue in the “Support” tab or se
 * The plugin now includes an abandoned cart tracking feature.
 * Once the feature is activated in the plugin, clients only have to set up their workflow.
 * Without any technical implementation - using the detailed abandoned cart template.
+
+= 1.2.13 =
+* Abandoned cart tracking feature issue fixed.

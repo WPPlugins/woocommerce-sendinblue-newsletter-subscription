@@ -4,7 +4,7 @@
  * Description: Allow users to subscribe to your newsletter via the checkout page and a client to send SMS campaign.
  * Author: SendinBlue
  * Author URI: https://www.sendinblue.com/?r=wporg
- * Version: 1.2.11
+ * Version: 1.2.13
  * Requires at least: 4.3
  * Tested up to: 5.0.3
  *
@@ -195,10 +195,13 @@ if(!class_exists('WC_Sendinblue_Integration')) {
             // get order info from $arg when get started sending woo emails
             add_action('woocommerce_before_template_part', array($this, 'ws_before_template_part'),10,4);//$template_name, $template_path, $located, $args );)
 
-            
+            $order_track_status = isset($this->customizations['ws_marketingauto_enable']) ? $this->customizations['ws_marketingauto_enable'] : '';
             // Marketing automation events hooks start BG20190425
-            add_action( 'wp_head', array( $this, 'install_ma_script' ) );
-            add_action( 'wp_head', array( $this, 'install_ma_event_listeners' ) );
+            if ($order_track_status == 'yes') {
+                add_action( 'wp_head', array( $this, 'install_ma_script' ) );
+                add_action( 'wp_head', array( $this, 'install_ma_event_listeners' ) );
+            }
+
             // adding items to cart
             add_action( 'woocommerce_add_to_cart', array( $this, 'ws_add_to_cart' ), 10, 6 ); // with params
             // fires on changes in cart qouantities (work with change to 0)
