@@ -186,3 +186,6 @@ If you need some assistance, please post an issue in the “Support” tab or se
 
 = 1.2.13 =
 * Abandoned cart tracking feature issue fixed.
+
+= 1.2.14 =
+* Save button display issue fixed.

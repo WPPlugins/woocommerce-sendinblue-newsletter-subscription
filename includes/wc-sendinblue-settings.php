@@ -883,6 +883,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
 
         $current_tab = $GLOBALS['_GET']['tab'];
 
+        $GLOBALS['hide_save_button'] = false;
         if($current_tab == $this->id) {
             if (isset(WC_Sendinblue::$access_key) && WC_Sendinblue::$access_key != '') {
                 if ($current_section == '') {
