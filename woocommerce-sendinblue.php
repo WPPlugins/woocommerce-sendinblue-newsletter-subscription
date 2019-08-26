@@ -4,7 +4,7 @@
  * Description: Allow users to subscribe to your newsletter via the checkout page and a client to send SMS campaign.
  * Author: SendinBlue
  * Author URI: https://www.sendinblue.com/?r=wporg
- * Version: 1.2.14
+ * Version: 1.2.15
  * Requires at least: 4.3
  * Tested up to: 5.0.3
  *
@@ -1144,12 +1144,12 @@ if(!class_exists('WC_Sendinblue_Integration')) {
                 $cartitems = WC()->cart->get_cart();
                 $totals = WC()->cart->get_totals();
                 $data->data->affiliation = get_bloginfo( 'name' ); 
-                $data->data->subtotal = (int) $totals['subtotal'];
-                $data->data->discount = $totals['discount_total'];
-                $data->data->shipping = (int) $totals['shipping_total'];
-                $data->data->total_before_tax = (int) $totals['cart_contents_total'];    
-                $data->data->tax = $totals['total_tax'];
-                $data->data->total = (int) $totals['total'];
+                $data->data->subtotal = !empty($totals['subtotal']) ? $totals['subtotal'] : 0;
+                $data->data->discount = !empty($totals['discount_total']) ? $totals['discount_total'] : 0;
+                $data->data->shipping = !empty($totals['shipping_total']) ? $totals['shipping_total'] : 0;
+                $data->data->total_before_tax = !empty($totals['cart_contents_total']) ? $totals['cart_contents_total'] : 0;    
+                $data->data->tax = !empty($totals['total_tax']) ? $totals['total_tax'] : 0;
+                $data->data->total = !empty($totals['total']) ? $totals['total'] : 0;
                 $data->data->currency = get_woocommerce_currency();
                 $data->data->url = wc_get_cart_url();
                 $data->data->checkouturl = wc_get_checkout_url();
@@ -1160,13 +1160,13 @@ if(!class_exists('WC_Sendinblue_Integration')) {
                     $item = new stdClass;
                     $item->name = $cartitem['data']->get_title();
                     $item->sku = $cartitem['data']->get_sku(); 
-                    $item->id = $cartitem['product_id'];
+                    $item->id = !empty($cartitem['product_id']) ? $cartitem['product_id'] : '';
                     $cats_array = wp_get_post_terms($item->id, 'product_cat', array('fields' => 'names'));  
                     $item->category = implode(',', $cats_array);
-                    $item->variant_id = $cartitem['variation_id']; 
+                    $item->variant_id = !empty($cartitem['variation_id']) ? $cartitem['variation_id'] : ''; 
                     $item->variant_name = implode(',', $cartitem['variation']); 
-                    $item->price = $cartitem['line_total'];  
-                    $item->quantity = $cartitem['quantity']; 
+                    $item->price = !empty($cartitem['line_total']) ? $cartitem['line_total'] : 0;  
+                    $item->quantity = !empty($cartitem['quantity']) ? $cartitem['quantity'] : 0; 
                     $image_full = $cartitem['data']->get_image('woocommerce_single');
                     $dom = new DOMDocument;
                     @$dom->loadHTML($image_full);
