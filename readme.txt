@@ -192,3 +192,7 @@ If you need some assistance, please post an issue in the “Support” tab or se
 
 = 1.2.15 =
 * added condition for check attribute value.
+
+= 1.2.16 =
+* added condition for check ma script and abaondoned cart function.
+

@@ -4,7 +4,7 @@
  * Description: Allow users to subscribe to your newsletter via the checkout page and a client to send SMS campaign.
  * Author: SendinBlue
  * Author URI: https://www.sendinblue.com/?r=wporg
- * Version: 1.2.15
+ * Version: 1.2.16
  * Requires at least: 4.3
  * Tested up to: 5.0.3
  *
@@ -200,23 +200,22 @@ if(!class_exists('WC_Sendinblue_Integration')) {
             if ($order_track_status == 'yes') {
                 add_action( 'wp_head', array( $this, 'install_ma_script' ) );
                 add_action( 'wp_head', array( $this, 'install_ma_event_listeners' ) );
+
+                // adding items to cart
+                add_action( 'woocommerce_add_to_cart', array( $this, 'ws_add_to_cart' ), 10, 6 ); // with params
+                // fires on changes in cart qouantities (work with change to 0)
+                add_action( 'woocommerce_update_cart_action_cart_updated', array( $this, 'ws_update_cart_action_cart_updated' ), 10, 1 ); 
+                add_action( 'woocommerce_cart_item_removed', array( $this, 'ws_cart_item_removed' ), 10, 2 );
+                add_action( 'woocommerce_cart_item_restored', array( $this, 'ws_cart_item_restored' ), 10, 2 );
+                add_action( 'woocommerce_thankyou', array( $this, 'ws_checkout_completed' ) );          
+                // cart data rendering
+                add_action( 'wp_footer', array( $this, 'ws_cart_custom_fragment_load' ) );
+                add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'ws_cart_custom_fragment'), 10, 1 );
+                // identification for logged in user
+                add_action( 'wp_login', array( $this, 'set_email_id_cookie' ));
+                // Marketing automation events hooks end
             }
 
-            // adding items to cart
-            add_action( 'woocommerce_add_to_cart', array( $this, 'ws_add_to_cart' ), 10, 6 ); // with params
-            // fires on changes in cart qouantities (work with change to 0)
-            add_action( 'woocommerce_update_cart_action_cart_updated', array( $this, 'ws_update_cart_action_cart_updated' ), 10, 1 ); 
-            add_action( 'woocommerce_cart_item_removed', array( $this, 'ws_cart_item_removed' ), 10, 2 );
-            add_action( 'woocommerce_cart_item_restored', array( $this, 'ws_cart_item_restored' ), 10, 2 );
-            add_action( 'woocommerce_thankyou', array( $this, 'ws_checkout_completed' ) );          
-            // cart data rendering
-            add_action( 'wp_footer', array( $this, 'ws_cart_custom_fragment_load' ) );
-            add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'ws_cart_custom_fragment'), 10, 1 );
-            // identification for logged in user
-            add_action( 'wp_login', array( $this, 'set_email_id_cookie' ));
-            // Marketing automation events hooks end
-
-            
             /**
              * hook wp_mail to send transactional emails
              */
