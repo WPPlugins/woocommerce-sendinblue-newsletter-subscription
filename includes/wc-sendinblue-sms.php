@@ -45,7 +45,8 @@ class WC_Sendinblue_SMS {
         $general_settings = get_option('ws_main_option', array());
 
         $mailin = new Mailin_Woo(WC_Sendinblue::sendinblue_api_url, $general_settings['access_key']);
-
+        $data['source'] = 'api';
+        $data['plugin'] = 'sendinblue-woocommerce-plugin';
         $result = $mailin->send_sms($data);
 
         delete_transient('ws_credit_' . md5( $general_settings['access_key'] ));

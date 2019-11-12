@@ -196,3 +196,6 @@ If you need some assistance, please post an issue in the “Support” tab or se
 = 1.2.16 =
 * added condition for check ma script and abaondoned cart function.
 
+= 1.2.17 =
+* added sms source.
+
