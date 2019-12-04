@@ -199,3 +199,6 @@ If you need some assistance, please post an issue in the “Support” tab or se
 = 1.2.17 =
 * added sms source.
 
+= 1.2.18 =
+* login button disappear in woocommerce 3.8.1 issue fixed.
+

@@ -25,7 +25,7 @@ jQuery(document).ready(function(){
 
     // login and logout button
     if(typeof LOG_BTN != 'undefined'){
-        jQuery('#ws_api_key').next('span').after(LOG_BTN);
+        jQuery('#ws_api_key').after(LOG_BTN);
         jQuery('#ws_info_wrap').after( LOG_BTN );
     }
     // Subscribe options
