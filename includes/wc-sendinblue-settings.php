@@ -30,7 +30,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
     public function __construct() {
 
         $this->id    = 'sendinblue';
-        $this->label = __( 'SendinBlue', 'wc_sendinblue' );
+        $this->label = __( 'Sendinblue', 'wc_sendinblue' );
 
         // useable email list of WC : for now, 9 emails (New Order,Cancelled_Order,Processing_Order,Completed_Order,Refunded_Order,New_Account, On Hold Order, Failed Order, Customer Note)
         self::$wc_emails_enabled = array(
@@ -77,6 +77,8 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
     
         // Custom action for marketing automation section // BG20190425
         add_action('woocommerce_settings_ws_marketingauto_enable_note_after',  array($this, 'ws_marketingauto_enable_note'));
+		add_action('woocommerce_settings_ws_chat_custom_messages_html_after',  array($this, 'ws_chat_custom_messages_html'));
+		add_action('woocommerce_settings_ws_chat_enable_note_after',  array($this, 'ws_chat_enable_note'));
 
     }
 
@@ -93,7 +95,8 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                 'email_options' => __('Email Options', 'wc_sendinblue'),
                 'sms_options' => __('SMS Options', 'wc_sendinblue'),
                 'campaigns' => __('SMS Campaign', 'wc_sendinblue'),
-                'marketingauto' => __('Marketing automation', 'wc_sendinblue'), // BG20190425
+                'marketingauto' => __('Automation', 'wc_sendinblue'), // BG20190425 BG20190819
+                'chat' => __('Chat', 'wc_sendinblue'), // BG20190819 
             );
         }else{
             return null;
@@ -153,7 +156,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                 <div class="ws-row " style="">
                     <b><p><?php echo __('Sync Lists', 'wc_sendinblue');?></p></b>
                     <div class="ws-md-5" style="padding-left: 20px;">
-                        <p style="margin-bottom: 0;"><?php echo __('Choose the SendinBlue lists in which you want to add your existing users:', 'wc_sendinblue'); ?></p>
+                        <p style="margin-bottom: 0;"><?php echo __('Choose the Sendinblue lists in which you want to add your existing users:', 'wc_sendinblue'); ?></p>
                     </div>
                     <?php
                     $lists = WC_Sendinblue_API::get_list();
@@ -186,7 +189,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                             <p><?php _e('Woocommerce Customers Attributes', 'wc_sendinblue'); ?></p>
                         </div>
                         <div class="ws-md-6">
-                            <p><?php _e('SendinBlue Contact Attributes', 'wc_sendinblue'); ?></p>
+                            <p><?php _e('Sendinblue Contact Attributes', 'wc_sendinblue'); ?></p>
                         </div>
                     </div>
 
@@ -400,9 +403,9 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
         $isSynced = get_option('ws_sync_users', '0');
         $disabled = '';
         if ($isSynced != $currentUsers) {
-            $desc = sprintf(__('You have %s existing customers. Do you want to add them to SendinBlue?', 'wc_sendinblue'), $currentUsers );
+            $desc = sprintf(__('You have %s existing customers. Do you want to add them to Sendinblue?', 'wc_sendinblue'), $currentUsers );
         }else{
-            $desc = __('All your users have been added to a SendinBlue list.','wc_sendinblue');
+            $desc = __('All your users have been added to a Sendinblue list.','wc_sendinblue');
             $disabled = 'disabled';
         }
         $settings = array(
@@ -443,7 +446,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                 array(
 
                     array(
-                        'title' => __( 'SendinBlue Newsletter Subscription Options', 'wc_sendinblue' ),
+                        'title' => __( 'Sendinblue Newsletter Subscription Options', 'wc_sendinblue' ),
                         'type'  => 'title',
                     ),
 
@@ -506,7 +509,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                     array(
                         'id'       => 'ws_dopt_templates',
                         'title'    => __( 'Double Opt-In Template', 'wc_sendinblue' ),
-                        'desc' => '<p>'.__( 'To view or edit the template, login to your SendinBlue online dashboard and go to Campaigns > SMTP Templates.', 'wc_sendinblue' ).'</p>',
+                        'desc' => '<p>'.__( 'To view or edit the template, login to your Sendinblue online dashboard and go to Campaigns > SMTP Templates.', 'wc_sendinblue' ).'</p>',
                         'css'      => 'min-width:300px;',
                         'type'     => 'select',
                         'default'  => '0',
@@ -574,7 +577,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                 array(
 
                     array(
-                        'title' => __( 'SendinBlue Email Sending Options', 'wc_sendinblue' ),
+                        'title' => __( 'Sendinblue Email Sending Options', 'wc_sendinblue' ),
                         'type'  => 'title',
                         'id' => 'ws_group'
                     ),
@@ -583,8 +586,8 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                         'id'       => 'ws_smtp_enable',
                         'default'  => 'yes',
                         'type'     => 'checkbox',
-                        'desc' =>  'Enable SendinBlue to send WooCommerce emails',
-                        'desc_tip' => 'Check this box if you want your automatic emails to be sent with SendinBlue SMTP (for improved deliverability & to track statistics).'
+                        'desc' =>  'Enable Sendinblue to send WooCommerce emails',
+                        'desc_tip' => 'Check this box if you want your automatic emails to be sent with Sendinblue SMTP (for improved deliverability & to track statistics).'
                     ),
 
                     array(
@@ -604,9 +607,9 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                         'type'     => 'radio',
                         'options'  => array(
                             'no'  => __( 'WooCommerce', 'wc_sendinblue' ),
-                            'yes' => __( 'SendinBlue', 'wc_sendinblue' )
+                            'yes' => __( 'Sendinblue', 'wc_sendinblue' )
                         ),
-                        'desc_tip' =>  __('Choose SendinBlue if you want to replace default Woocommerce emails by custom emails saved in SendinBlue.', 'wc_sendinblue'),
+                        'desc_tip' =>  __('Choose Sendinblue if you want to replace default Woocommerce emails by custom emails saved in Sendinblue.', 'wc_sendinblue'),
                         'autoload' => false
                     ),
 
@@ -658,7 +661,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                 array(
 
                     array(
-                        'title' => __( 'SendinBlue SMS Options', 'wc_sendinblue' ),
+                        'title' => __( 'Sendinblue SMS Options', 'wc_sendinblue' ),
                         'type'  => 'title',
                         'id' => 'ws_group'
                     ),
@@ -666,9 +669,9 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                         'id'       => 'ws_sms_enable',
                         'title'    => __( 'Enable/Disable', 'wc_sendinblue' ),
                         'type'     => 'checkbox',
-                        'desc'     => __( 'Enable SendinBlue to send confirmation SMS', 'wc_sendinblue' ),
+                        'desc'     => __( 'Enable Sendinblue to send confirmation SMS', 'wc_sendinblue' ),
                         'default'  => 'no',
-                        'desc_tip' => __( 'Check this box if you want to send SMS notifications through SendinBlue.', 'wc_sendinblue' ),
+                        'desc_tip' => __( 'Check this box if you want to send SMS notifications through Sendinblue.', 'wc_sendinblue' ),
                     ),
                     array(
                         'id' => 'ws_sms_notification',
@@ -851,24 +854,24 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
 
         );
 
-        // BG20190425
+        // BG20190425 // BG20190819
         $this->ma_status = WC_Sendinblue_API::get_ma_status();
         $maArray = array();
         if ($this->ma_status == 'enabled') {
             $maArray = array(
                 'id' => 'ws_marketingauto_enable',
-                'title' => __( 'Enable/Disable', 'wc_sendinblue' ),
+                'title' => __( 'Marketing Automation', 'wc_sendinblue' ),
                 'type' => 'checkbox',
-                'desc' => __( 'Enable SendinBlue Marketing automation', 'wc_sendinblue' ),
+                'desc' => __( 'Enable Sendinblue Marketing automation', 'wc_sendinblue' ),
                 'default' => 'no',
-                'desc_tip' => __( 'Check this box if you want to use SendinBlue Automation to track your website activity.', 'wc_sendinblue' ),
+                'desc_tip' => __( 'Check this box if you want to use Sendinblue Automation to track your website activity.', 'wc_sendinblue' ),
             );
         } else {
             $GLOBALS['hide_save_button'] = true;
         }
         $settings['marketingauto'] = array(
             array(
-                'title' => __( 'SendinBlue Marketing automation', 'wc_sendinblue' ),
+                'title' => __( 'Marketing Automation & Abandoned Cart', 'wc_sendinblue' ),
                 'type'  => 'title',
             ),
             $maArray,
@@ -878,6 +881,44 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
             ),
         );
 
+		// BG20190819
+		$apps_page_link = '<a href="https://app.sendinblue.com/account/apps/?utm_source=woocommerce_plugin&utm_medium=plugin&utm_campaign=module_link" target="_blank">' . __('Apps page', 'wc_sendinblue' ) . '</a>';
+		$sendinblue_plans_link = '<a href="https://app.sendinblue.com/account/billing/?utm_source=woocommerce_plugin&utm_medium=plugin&utm_campaign=module_link" target="_blank">' . __('here', 'wc_sendinblue' ) . '</a>';
+        $settings['chat'] = array(
+            array(
+                'title' => __( 'Chat', 'wc_sendinblue' ),
+                'type'  => 'title',
+                'desc'  => __( 'Make sure that the Chat feature is enabled on the ', 'wc_sendinblue' ) . $apps_page_link . __( ' of your Sendinblue account.', 'wc_sendinblue' ) . __( '<br />Chat is included in Premium plans and higher. Compare Sendinblue plans ', 'wc_sendinblue' ) . $sendinblue_plans_link . '.',
+            ),
+            array(
+	            'id' => 'ws_chat_enable',
+	            'title' => __( 'Enable/Disable', 'wc_sendinblue' ),
+	            'type' => 'checkbox',
+	            'desc' => __( 'Enable Sendinblue Chat', 'wc_sendinblue' ),
+	            'default' => 'no',
+	            'desc_tip' => __( 'Check this box if you want to chat with your visitors.', 'wc_sendinblue' ),
+        	),
+			array( // fake_types are neccessary just for fields to be processed against POST
+	            'id' => 'ws_chat_custom_messages',
+	            'type' => 'fake_checkbox',
+        	),
+        	array(
+                'id'       => 'ws_chat_welcome_message',
+                'type'     => 'fake_text',
+            ),
+        	array(
+                'id'       => 'ws_chat_offline_message',
+                'type'     => 'fake_text',
+            ),
+            array( 
+                'id'       => 'ws_chat_custom_messages_html',
+                'type'	=>'sectionend',
+            ),
+            array( 
+                'id'       => 'ws_chat_enable_note',
+                'type' => 'sectionend' 
+            ),
+        );
 
         $current_section = isset( $GLOBALS['current_section'] ) ? $GLOBALS['current_section'] : 'general';
 
@@ -905,11 +946,101 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
         }
     }
 
+	// BG20190819
     public function ws_marketingauto_enable_note() {
-        if ($this->ma_status == 'disabled') { ?>
-            <div class="sib-ma-alert sib-ma-disabled alert alert-danger" role="alert"><?php esc_attr_e( 'To activate Marketing Automation, please go to your SendinBlue\'s account or contact us at contact@sendinblue.com', 'wc_sendinblue' ); ?></div>
-        <?php }
-    }
+    	if ($this->ma_status == 'disabled') { 
+			$GLOBALS['hide_save_button'] = true;
+			?>
+			<div class="sib-ma-alert sib-ma-disabled alert alert-danger" role="alert">
+				<?php echo __('Activate Automation on the Apps page of your Sendinblue account, then click on the <strong>TRY FOR FREE</strong> button.', 'wc_sendinblue' ); ?>
+			</div>
+			<div class="sib-ma-alert sib-ma-disabled alert alert-danger" role="alert">&nbsp;</div>
+			<div class="sib-ma-alert sib-ma-disabled alert alert-danger" role="alert">
+				<a target="_blank" href="https://app.sendinblue.com/account/apps/?utm_source=woocommerce_plugin&utm_medium=plugin&utm_campaign=module_link"><?php echo __('Activate', 'wc_sendinblue' ); ?></a>
+			</div>
+		<?php } else {
+			$desc = __( 'Recover lost sales by reminding your customers about the items they\'ve left in the cart.<br />Simply follow the steps of the pre-made "Abandoned Cart" workflow: ', 'wc_sendinblue' );
+			$cart_info_link_text = __( 'Create in Sendinblue', 'wc_sendinblue' );
+			$desc .= '<br /><a target="_blank" href="https://automation.sendinblue.com/?utm_source=woocommerce_plugin&utm_medium=plugin&utm_campaign=module_link">' . $cart_info_link_text . '</a>'; 
+			$desc_tip = __( 'To know which WooCommerce variables can be used in your email template ', 'wc_sendinblue' );
+			$desc_tip_link_text = __( 'click here', 'wc_sendinblue' );
+			$desc_tip .= '<a target="_blank" href="https://help.sendinblue.com/hc/en-us/articles/360005797539/?utm_source=woocommerce_plugin&utm_medium=plugin&utm_campaign=module_link">' . $desc_tip_link_text . '</a>';
+			?>
+			<table style="display: none;" id="ws_marketingauto_enable_info" class="form-table">
+				<tbody>
+					<tr class="" valign="top">
+						<th scope="row" class="titledesc"><?php echo __( 'Abandoned Cart email', 'wc_sendinblue' ); ?></th>
+						<td class="forminp">
+							<div class="sib-ma-alert sib-ma-disabled alert alert-danger" role="alert"><?php echo $desc; ?></div>
+							<div class="sib-ma-alert sib-ma-disabled alert alert-danger" role="alert">&nbsp;</div>
+							<div class="sib-ma-alert sib-ma-disabled alert alert-danger" role="alert"><?php echo $desc_tip; ?></div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		<?php }
+	}
+    // BG20190819
+	public function ws_chat_enable_note() {
+		if ($this->customizations['ws_chat_enable'] == 'yes') { 
+			$msg = __('Answer questions from leads and customers in real time, directly from your Sendinblue Chat!', 'wc_sendinblue' );
+			$link_text = __( 'Chat in Sendinblue', 'wc_sendinblue' );
+			$msg .= ' <a target="_blank" href="https://app.sendinblue.com/chat/?utm_source=woocommerce_plugin&utm_medium=plugin&utm_campaign=module_link">' . $link_text . '</a>';
+			?>
+			<div class="sib-ma-alert sib-ma-disabled alert alert-danger" role="alert"><?php echo $msg; ?></div>
+		<?php }
+	}
+    // BG20190819
+	public function ws_chat_custom_messages_html() {
+		$ws_chat_enable = isset($this->customizations['ws_chat_enable']) ? $this->customizations['ws_chat_enable'] : 'no';
+		$ws_chat_custom_messages = isset($this->customizations['ws_chat_custom_messages']) ? $this->customizations['ws_chat_custom_messages'] : 'no';
+		$ws_chat_welcome_message = isset($this->customizations['ws_chat_welcome_message']) ? $this->customizations['ws_chat_welcome_message'] : '';
+		$ws_chat_offline_message = isset($this->customizations['ws_chat_offline_message']) ? $this->customizations['ws_chat_offline_message'] : '';
+		?>
+		<table class="form-table" <?php if ( $ws_chat_enable !== 'yes' ) { echo ' style="display:none;"'; } ?> >
+			<tbody>
+				<tr class="" valign="top">
+					<th scope="row" class="titledesc"><?php echo __( 'Custom messages', 'wc_sendinblue' ); ?></th>
+					<td class="forminp forminp-checkbox">
+					<fieldset>
+						<legend class="screen-reader-text">
+							<span><?php echo __( 'Custom messages', 'wc_sendinblue' ); ?></span>
+						</legend>
+						<label for="ws_chat_custom_messages">
+							<input type="checkbox" name="ws_chat_custom_messages" id="ws_chat_custom_messages" value="1" 
+								<?php checked( $ws_chat_custom_messages, 'yes'); ?>
+							>
+							<?php echo __( 'Customize welcome and offline messages', 'wc_sendinblue' ); ?></label>
+						<p class="description">
+							<?php echo __( 'Check this box if you want to customize the welcome and offline messages displayed to your visitors within the Chat. The default messages depend on your visitors browser language. Custom messages will be identical for all languages.', 'wc_sendinblue' ); ?>
+						</p>
+					</fieldset></td>
+				</tr>
+			</tbody>
+		</table>
+		<table class="form-table" id="ws_chat_custom_messages_table" 
+			<?php if ( $ws_chat_enable !== 'yes' || $ws_chat_custom_messages !== 'yes' ) { echo ' style="display:none;"'; } ?> 
+		>
+			<tbody>
+				<tr style="" valign="top">
+					<th scope="row" class="titledesc"><label for="ws_chat_welcome_message"><?php echo __( 'Welcome message', 'wc_sendinblue' ); ?></label></th>
+					<td class="forminp forminp-text">
+					<input name="ws_chat_welcome_message" id="ws_chat_welcome_message" type="text" style="" value="<?php echo $ws_chat_welcome_message; ?>" class="" placeholder="">
+					<span class="description"><p><?php echo __( 'For example: Hello, how can we help you?', 'wc_sendinblue' ); ?></p></span>
+					</td>
+				</tr>
+				<tr style="" valign="top">
+					<th scope="row" class="titledesc"><label for="ws_chat_offline_message"><?php echo __( 'Offline message', 'wc_sendinblue' ); ?></label></th>
+					<td class="forminp forminp-text">
+					<input name="ws_chat_offline_message" id="ws_chat_offline_message" type="text" style="width: 100%;" value="<?php echo $ws_chat_offline_message; ?>" class="" placeholder="">
+					<span class="description"><p><?php echo __( 'For example: We are currently offline. In order to answer you, please indicate your email in your messages.', 'wc_sendinblue' ); ?></p></span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<?php
+	}
+
 
 
     /**
@@ -978,7 +1109,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                             </td>
                             <td></td>
                             <td>
-                                <label for=""><?php _e('SendinBlue Contact Attributes', 'wc_sendinblue' ) ?></label>
+                                <label for=""><?php _e('Sendinblue Contact Attributes', 'wc_sendinblue' ) ?></label>
                             </td>
                             <td></td>
                         </tr>
@@ -1048,7 +1179,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
 
                       ?>
                     </table>
-                    <label for=""><?php _e('Match the WooCommerce Customers attributes with your SendinBlue contacts attributes', 'wc_sendinblue') ?></label>
+                    <label for=""><?php _e('Match the WooCommerce Customers attributes with your Sendinblue contacts attributes', 'wc_sendinblue') ?></label>
                 </td>
             </tr>
         </tr>
@@ -1136,7 +1267,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
     }
 
     /**
-     * SendinBlue templates on Email options section
+     * Sendinblue templates on Email options section
      */
     public function ws_sendinblue_templates(){
         $email_templates = array(
@@ -1165,7 +1296,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
         <table class="form-table">
             <tbody><tr valign="top">
                 <th scope="row" class="titledesc">
-                    <label for=""><?php _e('SendinBlue Templates', 'wc_sendinblue'); ?></label>
+                    <label for=""><?php _e('Sendinblue Templates', 'wc_sendinblue'); ?></label>
                 </th>
                 <td class="forminp">
                     <table class="form-ws-table">
@@ -1190,7 +1321,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                             <td></td>
                         </tr>
                     </table>
-                    <p style="margin-top: 22px;"><i><?php _e('The default WooCommerce template will be used for notifications without an active SendinBlue template.', 'wc_sendinblue'); ?></i></p>
+                    <p style="margin-top: 22px;"><i><?php _e('The default WooCommerce template will be used for notifications without an active Sendinblue template.', 'wc_sendinblue'); ?></i></p>
                 </td>
             </tr>
             </tbody>
@@ -1209,7 +1340,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
             <td class="forminp" style="padding-top: 0px;">
                 <textarea name="ws_email_campaign_following_contacts" id="ws_email_campaign_following_contacts" style="" class="ws_contact_textarea wide-input" placeholder="example1@email.com,example2@email.com, etc."></textarea>
                 <p class="description"><?php echo sprintf(__('Please copy/paste comma-separated email addresses.%s If you want to send a campaign to more than 1000 email addresses, we advise you to send your campaign directly from %s.', 'wc_sendinblue'),
-                        '<br>','<a href="">SendinBlue</a>');?></p>
+                        '<br>','<a href="">Sendinblue</a>');?></p>
             </td>
         </tr>
 
@@ -1244,7 +1375,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                             <td>
                                 <img id="ws_login_gif_email" src="<?php echo WC()->plugin_url().'/assets/images/select2-spinner.gif';?>" style="margin-right: 12px;vertical-align: middle;display: none;">
                                 <input name="" id="ws_email_send_campaign_btn" class="button-secondary" type="button" value="<?php _e('Send My Campaign', 'wc_sendinblue'); ?>">
-                                <p class="description"><?php printf( __('You can follow sending progress and statistics from your %s account', 'wc_sendinblue'),'<a href="">SendinBlue</a>'); ?></p>
+                                <p class="description"><?php printf( __('You can follow sending progress and statistics from your %s account', 'wc_sendinblue'),'<a href="">Sendinblue</a>'); ?></p>
                             </td>
                         </tr>
                     </table>
@@ -1269,7 +1400,7 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
                         <td>
                             <img id="ws_login_gif_sms" src="<?php echo WC()->plugin_url().'/assets/images/select2-spinner.gif';?>" style="margin-right: 12px;vertical-align: middle;display: none;">
                             <input name="" id="ws_sms_send_campaign_btn" class="button-secondary" type="button" value="<?php _e('Send my campaign', 'wc_sendinblue'); ?>">
-                            <p class="description"><?php printf( __('You can follow sending progress and statistics from your %s account', 'wc_sendinblue'),'<a href="">SendinBlue</a>'); ?></p>
+                            <p class="description"><?php printf( __('You can follow sending progress and statistics from your %s account', 'wc_sendinblue'),'<a href="">Sendinblue</a>'); ?></p>
                         </td>
                     </tr>
                 </table>

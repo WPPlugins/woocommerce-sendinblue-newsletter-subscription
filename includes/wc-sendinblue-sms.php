@@ -157,7 +157,7 @@ class WC_Sendinblue_SMS {
     }
     /**
      *  This method is used to fetch all users from the default customer table to list
-     * them in the SendinBlue PS plugin.
+     * them in the Sendinblue PS plugin.
      */
     public static function getCustomers($phone_number = null)
     {
@@ -228,7 +228,7 @@ class WC_Sendinblue_SMS {
     public  static function ajax_sms_send()
     {
         $to = $_POST['sms'];
-        $content = $_POST['content'] != '' ? $_POST['content'] :  __('Hello! This message has been sent using SendinBlue', 'wc_sendinblue');
+        $content = $_POST['content'] != '' ? $_POST['content'] :  __('Hello! This message has been sent using Sendinblue', 'wc_sendinblue');
         $data = array(
             "to" => $to,
             "from" => "Sendinblue",

@@ -8,7 +8,10 @@ jQuery(document).ready(function(){
      */
     jQuery('#ws_dopt_templates').closest( 'tr' ).css('display', 'none');
     jQuery('#ws_opt_field_label').closest( 'table' ).css('display', 'none');
-
+    
+    jQuery('#ws_chat_custom_messages').closest( 'table' ).css('display', 'none');
+    jQuery('#ws_chat_custom_messages').closest( 'tr' ).nextAll('tr').css('display', 'none');
+    
     // hide remove icon when matched attributes list is one in subscription option section
     if(jQuery('.ws-match-row').length == 1 )
     {
@@ -383,6 +386,44 @@ jQuery(document).ready(function(){
     }
 
     /**
+     * Marketing automation 
+     */
+    // BG20190819
+    jQuery('#ws_marketingauto_enable').on('change', function(){
+        jQuery('#ws_marketingauto_enable_info').hide('fast');
+        if ( jQuery(this).prop('checked') == true ) {
+            jQuery('#ws_marketingauto_enable_info').show('fast');
+        }
+        else {
+            jQuery('#ws_marketingauto_enable_info').hide('fast');
+        }
+    }).change();
+    /**
+     * Chat 
+     */
+    // BG20190819
+    jQuery('#ws_chat_enable').on('change', function(){
+        jQuery( this ).closest( 'table' ).nextAll( 'tr').hide('fast');
+        if ( jQuery(this).prop('checked') == true ) {
+            jQuery( this ).closest( 'table' ).nextAll( 'table').show('fast');
+        }
+        else {
+            jQuery( this ).closest( 'table' ).nextAll( 'table').hide('fast');
+        }
+    }).change();
+    jQuery('#ws_chat_custom_messages').on('change', function(){
+        jQuery('#ws_chat_custom_messages_table').hide('fast');
+        if ( jQuery(this).prop('checked') == true 
+                && jQuery('#ws_chat_enable').prop('checked') == true) {
+            jQuery('#ws_chat_custom_messages_table').show('fast');
+        }
+        else {
+            jQuery('#ws_chat_custom_messages_table').hide('fast');
+        }
+    }).change();
+
+
+    /**
      * Validate API key
      */
     jQuery('.ws_api_key_active').on('click', function () {
@@ -558,7 +599,7 @@ jQuery(document).ready(function(){
         }
     });
 
-    // Sync customers to SendinBlue contact list
+    // Sync customers to Sendinblue contact list
     jQuery('#ws_sync_users_btn').on('click', function(){
         jQuery(this).attr('disabled', 'true');
         jQuery('#ws_loading_sync_gif').show();

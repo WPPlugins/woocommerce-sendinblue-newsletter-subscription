@@ -111,9 +111,9 @@ class WC_Sendinblue_SMTP {
         $text_content = str_replace('{site_domain}', home_url(), $text_content);
 
         self::update_smtp_details($general_settings['access_key']);
-        // All emails are sent using SendinBlue API
+        // All emails are sent using Sendinblue API
         if( self::$smtp_details['relay'] != false ){
-            $headers = array("Content-Type"=> "text/html; charset=iso-8859-1","X-Mailin-Tag" => "Woocommerce SendinBlue");
+            $headers = array("Content-Type"=> "text/html; charset=iso-8859-1","X-Mailin-Tag" => "Woocommerce Sendinblue");
             $data = array(
                 "to" => $to,
                 "from" => $from,

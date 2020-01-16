@@ -1,151 +1,153 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: WooCommerce Sendinblue\n"
-"POT-Creation-Date: 2016-09-29 10:21+0700\n"
-"PO-Revision-Date: 2016-09-29 10:24+0700\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2019-11-11 10:12+0100\n"
+"PO-Revision-Date: 2019-11-11 10:19+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.8.8\n"
+"Language: fr_FR\n"
+"X-Generator: Poedit 2.2.4\n"
 "X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Poedit-KeywordsList: .;__;_e\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: includes/wc-sendinblue-settings.php:30
-#: includes/wc-sendinblue-settings.php:578
-msgid "SendinBlue"
-msgstr "SendinBlue"
+#: includes/wc-sendinblue-settings.php:33
+#: includes/wc-sendinblue-settings.php:610
+msgid "Sendinblue"
+msgstr "Sendinblue"
 
-#: includes/wc-sendinblue-settings.php:81
+#: includes/wc-sendinblue-settings.php:93
 msgid "General"
 msgstr "Général"
 
-#: includes/wc-sendinblue-settings.php:82
+#: includes/wc-sendinblue-settings.php:94
 msgid "Subscription Options"
 msgstr "Configuration de l'inscription"
 
-#: includes/wc-sendinblue-settings.php:83
+#: includes/wc-sendinblue-settings.php:95
 msgid "Email Options"
 msgstr "Configuration des emails"
 
-#: includes/wc-sendinblue-settings.php:84
+#: includes/wc-sendinblue-settings.php:96
 msgid "SMS Options"
 msgstr "Configuration des SMS"
 
-#: includes/wc-sendinblue-settings.php:85
-#: includes/wc-sendinblue-settings.php:748
+#: includes/wc-sendinblue-settings.php:97
+#: includes/wc-sendinblue-settings.php:792
 msgid "SMS Campaign"
 msgstr "Campagne SMS"
 
-#: includes/wc-sendinblue-settings.php:143
+#: includes/wc-sendinblue-settings.php:98
+msgid "Automation"
+msgstr "Automation"
+
+#: includes/wc-sendinblue-settings.php:99
+#: includes/wc-sendinblue-settings.php:889
+msgid "Chat"
+msgstr "Chat"
+
+#: includes/wc-sendinblue-settings.php:157
 msgid "Sync Lists"
 msgstr "Synchroniser les listes"
 
-#: includes/wc-sendinblue-settings.php:145
+#: includes/wc-sendinblue-settings.php:159
 msgid ""
-"Choose the SendinBlue lists in which you want to add your existing users:"
+"Choose the Sendinblue lists in which you want to add your existing users:"
 msgstr ""
-"Choisissez les listes SendinBlue dans lesquels vous souhaitez ajouter vos "
-"contacts existants."
+"Choisissez les listes Sendinblue dans lesquels vous souhaitez ajouter vos "
+"contacts existants:"
 
-#: includes/wc-sendinblue-settings.php:165
-msgid "NAME"
-msgstr "NOM"
-
-#: includes/wc-sendinblue-settings.php:166
-msgid "SURNAME"
-msgstr "PRENOM"
-
-#: includes/wc-sendinblue-settings.php:167
-msgid "SMS URL"
-msgstr "URL SMS"
-
-#: includes/wc-sendinblue-settings.php:180
+#: includes/wc-sendinblue-settings.php:186
+#: includes/wc-sendinblue-settings.php:490
 msgid "Match Attributes"
 msgstr "Correspondance des attributs"
 
-#: includes/wc-sendinblue-settings.php:183
+#: includes/wc-sendinblue-settings.php:189
+#: includes/wc-sendinblue-settings.php:1144
 msgid "Woocommerce Customers Attributes"
 msgstr "Attributs de contact Woocommerce"
 
-#: includes/wc-sendinblue-settings.php:186
-msgid "SendinBlue Contact Attributes"
-msgstr "Attributs de contact SendinBlue"
+#: includes/wc-sendinblue-settings.php:192
+#: includes/wc-sendinblue-settings.php:1148
+msgid "Sendinblue Contact Attributes"
+msgstr "Attributs de contact Sendinblue"
 
-#: includes/wc-sendinblue-settings.php:225
+#: includes/wc-sendinblue-settings.php:226
 msgid "Apply"
 msgstr "Appliquer"
 
-#: includes/wc-sendinblue-settings.php:362
-#: includes/wc-sendinblue-settings.php:399
+#: includes/wc-sendinblue-settings.php:380
+#: includes/wc-sendinblue-settings.php:417
 msgid "WooCommerce Sendinblue Integration"
 msgstr "Intégration Sendinblue pour WooCommerce"
 
-#: includes/wc-sendinblue-settings.php:364
+#: includes/wc-sendinblue-settings.php:382
 msgid "Activate your account with your API key"
 msgstr "Activez votre compte avec votre clé API"
 
-#: includes/wc-sendinblue-settings.php:369
+#: includes/wc-sendinblue-settings.php:387
 msgid "API access Key"
 msgstr "Accès à la clé API"
 
-#: includes/wc-sendinblue-settings.php:373
+#: includes/wc-sendinblue-settings.php:391
 #, php-format
 msgid "Enter your Sendinblue API key from %s."
-msgstr "Entrez votre clé API Sendinblue en cliquant %s"
+msgstr "Entrez votre clé API Sendinblue en cliquant %s."
 
-#: includes/wc-sendinblue-settings.php:374
-#: includes/wc-sendinblue-settings.php:410 woocommerce-sendinblue.php:360
+#: includes/wc-sendinblue-settings.php:392
+#: includes/wc-sendinblue-settings.php:428
+#: includes/wc-sendinblue-settings.php:886 woocommerce-sendinblue.php:424
 msgid "here"
 msgstr "ici"
 
-#: includes/wc-sendinblue-settings.php:388
+#: includes/wc-sendinblue-settings.php:406
 #, php-format
-msgid "You have %s existing users. Do you want to add them to SendinBlue?"
+msgid "You have %s existing customers. Do you want to add them to Sendinblue?"
 msgstr ""
-"Vous avez %s contacts existants. Voulez-vous les ajouter à SendinBlue ?"
 
-#: includes/wc-sendinblue-settings.php:390
-msgid "All your users have been added to a SendinBlue list."
-msgstr "Tous vos contacts ont été ajoutés à une liste SendinBlue"
+#: includes/wc-sendinblue-settings.php:408
+msgid "All your users have been added to a Sendinblue list."
+msgstr "Tous vos contacts ont été ajoutés à une liste Sendinblue."
 
-#: includes/wc-sendinblue-settings.php:403
+#: includes/wc-sendinblue-settings.php:421
 msgid "You are currently logged in as:"
 msgstr "Vous etes connecté en tant que :"
 
-#: includes/wc-sendinblue-settings.php:409 woocommerce-sendinblue.php:359
+#: includes/wc-sendinblue-settings.php:427 woocommerce-sendinblue.php:423
 #, php-format
 msgid "To buy more credits, please click %s."
-msgstr "Pour obtenir plus de crédits, cliquez %s"
+msgstr "Pour obtenir plus de crédits, cliquez %s."
 
-#: includes/wc-sendinblue-settings.php:413
-#: includes/wc-sendinblue-settings.php:415
+#: includes/wc-sendinblue-settings.php:431
+#: includes/wc-sendinblue-settings.php:433
 msgid "Customers Synchronisation"
 msgstr "Synchronisation des clients"
 
-#: includes/wc-sendinblue-settings.php:415
+#: includes/wc-sendinblue-settings.php:433
 msgid "Sync my users"
 msgstr "Synchroniser mes contacts"
 
-#: includes/wc-sendinblue-settings.php:431
-msgid "SendinBlue Newsletter Subscription Options"
-msgstr "Configuration de l'inscription à la newsletter SendinBlue"
+#: includes/wc-sendinblue-settings.php:449
+msgid "Sendinblue Newsletter Subscription Options"
+msgstr "Configuration de l'inscription à la newsletter Sendinblue"
 
-#: includes/wc-sendinblue-settings.php:437
-#: includes/wc-sendinblue-settings.php:553
-#: includes/wc-sendinblue-settings.php:626
+#: includes/wc-sendinblue-settings.php:455
+#: includes/wc-sendinblue-settings.php:585
+#: includes/wc-sendinblue-settings.php:670
+#: includes/wc-sendinblue-settings.php:895
 msgid "Enable/Disable"
 msgstr "Activer/Désactiver"
 
-#: includes/wc-sendinblue-settings.php:438
+#: includes/wc-sendinblue-settings.php:456
 msgid "Enable Subscription"
 msgstr "Activer l'inscription"
 
-#: includes/wc-sendinblue-settings.php:439
+#: includes/wc-sendinblue-settings.php:457
 msgid ""
 "If enabled, all customers will be added to a list after subscription event "
 "occurs."
@@ -153,162 +155,185 @@ msgstr ""
 "Si cette option est activée, tous les contacts seront ajoutés à une liste "
 "après l'inscription."
 
-#: includes/wc-sendinblue-settings.php:446
+#: includes/wc-sendinblue-settings.php:464
 msgid "Subscribe Event"
 msgstr "Evènement d'inscription"
 
-#: includes/wc-sendinblue-settings.php:453
+#: includes/wc-sendinblue-settings.php:471
 msgid "Order Created"
 msgstr "Commande créée"
 
-#: includes/wc-sendinblue-settings.php:455
+#: includes/wc-sendinblue-settings.php:473
 msgid "Order Completed"
 msgstr "Commande complète"
 
-#: includes/wc-sendinblue-settings.php:462
+#: includes/wc-sendinblue-settings.php:480
 msgid "Lists"
 msgstr "Listes"
 
-#: includes/wc-sendinblue-settings.php:468
+#: includes/wc-sendinblue-settings.php:486
 msgid "All customers will be added to this list."
-msgstr "Tous les contacts seront ajoutés à cette liste"
+msgstr "Tous les contacts seront ajoutés à cette liste."
 
-#: includes/wc-sendinblue-settings.php:473
+#: includes/wc-sendinblue-settings.php:491
+msgid "Enable Match Attributes"
+msgstr ""
+
+#: includes/wc-sendinblue-settings.php:492
+msgid ""
+"If enabled, customers attributes will be matched with sendinblue lists "
+"attributes."
+msgstr ""
+
+#: includes/wc-sendinblue-settings.php:503
 msgid "Double Opt-In"
 msgstr "Double Opt-In"
 
-#: includes/wc-sendinblue-settings.php:474
+#: includes/wc-sendinblue-settings.php:504
 msgid "Enable Double Opt-In"
 msgstr "Activer le Double Opt-In"
 
-#: includes/wc-sendinblue-settings.php:475
+#: includes/wc-sendinblue-settings.php:505
 msgid ""
 "If enabled, customers will receive an email prompting them to confirm their "
 "subscription to the list above."
 msgstr ""
 "Si cette option est activée, vos contacts recevront un email leur demandant "
-"de confirmer leur inscription à la liste ci-dessus"
+"de confirmer leur inscription à la liste ci-dessus."
 
-#: includes/wc-sendinblue-settings.php:481
+#: includes/wc-sendinblue-settings.php:511
 msgid "Double Opt-In Template"
 msgstr "Template pour le Double Opt-In"
 
-#: includes/wc-sendinblue-settings.php:482
+#: includes/wc-sendinblue-settings.php:512
 msgid ""
-"To view or edit the template, login to your SendinBlue online dashboard and "
+"To view or edit the template, login to your Sendinblue online dashboard and "
 "go to Campaigns > SMTP Templates."
 msgstr ""
-"Pour voir ou éditer le template, connectez-vous à votre compte SendinBlue et "
-"allez sur \"Campagnes > Templates SMTP"
+"Pour voir ou éditer le template, connectez-vous à votre compte Sendinblue et "
+"allez sur Campagnes > Templates SMTP."
 
-#: includes/wc-sendinblue-settings.php:491
+#: includes/wc-sendinblue-settings.php:521
 msgid "Display Opt-In Field"
 msgstr "Montrer le champ Opt-In"
 
-#: includes/wc-sendinblue-settings.php:492
+#: includes/wc-sendinblue-settings.php:522
 msgid "Display an Opt-In Field at Checkout"
 msgstr "Montrer un champ Opt-In au paiement"
 
-#: includes/wc-sendinblue-settings.php:495
+#: includes/wc-sendinblue-settings.php:525
 msgid ""
 "If enabled, customers will be presented with an \"Opt-in\" checkbox during "
 "checkout and will only be added to the list above if they opt-in."
 msgstr ""
 "Si cette option est activée, vos contacts verront une checkbox \"Opt-In\"\\ "
-"pendant le paiement et ne seront ajoutés à la liste que s'ils cochent la case"
+"pendant le paiement et ne seront ajoutés à la liste que s'ils cochent la "
+"case."
 
-#: includes/wc-sendinblue-settings.php:508
+#: includes/wc-sendinblue-settings.php:538
 msgid "Opt-In Field Label"
 msgstr "Text pour le champ Opt-In"
 
-#: includes/wc-sendinblue-settings.php:509
+#: includes/wc-sendinblue-settings.php:539
 msgid "Optional: customize the label displayed next to the opt-in checkbox."
 msgstr ""
-"Optionnel : Personnalisez le text affiché à coté de la checkbox d'Opt-In"
+"Optionnel : Personnalisez le text affiché à coté de la checkbox d'Opt-In."
 
-#: includes/wc-sendinblue-settings.php:517
+#: includes/wc-sendinblue-settings.php:547
 msgid "Opt-In Checkbox Default Status"
 msgstr "Statut par défaut de la checkbox d'Opt-In"
 
-#: includes/wc-sendinblue-settings.php:518
+#: includes/wc-sendinblue-settings.php:548
 msgid "The default state for the opt-in checkbox."
 msgstr "L'état par défaut de la checkbox d'Opt-In."
 
-#: includes/wc-sendinblue-settings.php:523
+#: includes/wc-sendinblue-settings.php:553
 msgid "Checked"
 msgstr "Cochée"
 
-#: includes/wc-sendinblue-settings.php:524
+#: includes/wc-sendinblue-settings.php:554
 msgid "Unchecked"
 msgstr "Décochée"
 
-#: includes/wc-sendinblue-settings.php:529
+#: includes/wc-sendinblue-settings.php:559
 msgid "Opt-In Checkbox Display Location"
 msgstr "Positionnement de la checkbox d'Opt-In"
 
-#: includes/wc-sendinblue-settings.php:530
+#: includes/wc-sendinblue-settings.php:560
 msgid ""
-"Where to display the opt-in checkbox on checkout page (under Billing info or "
-"Order info)."
+"Where to display the opt-in checkbox on checkout page (under Billing info , "
+"Order info or Terms and Conditions)."
 msgstr ""
-"Positionnement de la checkbox sur la page de paiement (sous les informations "
-"de facturation ou sous les informations de commande)"
 
-#: includes/wc-sendinblue-settings.php:535
+#: includes/wc-sendinblue-settings.php:561
+msgid ""
+"To display the Opt-in checkbox under the \"Terms & conditions\" checkbox, "
+"you should set the \"Terms & Conditions\" parameter in the WooCommerce "
+"checkout settings."
+msgstr ""
+"Si vous souhaitez afficher la checkbox Opt-in sous la checkbox \"Conditions "
+"générales\", vous devez définir cette dernière depuis les paramètres de "
+"commande WooCommerce."
+
+#: includes/wc-sendinblue-settings.php:566
 msgid "Billing"
 msgstr "Facturation"
 
-#: includes/wc-sendinblue-settings.php:536
+#: includes/wc-sendinblue-settings.php:567
 msgid "Order"
 msgstr "Commande"
 
-#: includes/wc-sendinblue-settings.php:548
-msgid "SendinBlue Email Sending Options"
+#: includes/wc-sendinblue-settings.php:568
+msgid "Terms and Conditions"
+msgstr ""
+
+#: includes/wc-sendinblue-settings.php:580
+msgid "Sendinblue Email Sending Options"
 msgstr "Configuration des envois d'emails Sendinblue"
 
-#: includes/wc-sendinblue-settings.php:571
+#: includes/wc-sendinblue-settings.php:603
 msgid "Templates"
 msgstr "Templates"
 
-#: includes/wc-sendinblue-settings.php:577
+#: includes/wc-sendinblue-settings.php:609
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/wc-sendinblue-settings.php:580
+#: includes/wc-sendinblue-settings.php:612
 msgid ""
-"Choose SendinBlue if you want to replace default Woocommerce emails by "
-"custom emails saved in SendinBlue."
+"Choose Sendinblue if you want to replace default Woocommerce emails by "
+"custom emails saved in Sendinblue."
 msgstr ""
 "Choisissez Sendinblue si vous souhaitez remplacer les emails WooCommerce par "
-"défaut par des emails personnalisés sauvegardés dans SendinBlue."
+"défaut par des emails personnalisés sauvegardés dans Sendinblue."
 
-#: includes/wc-sendinblue-settings.php:620
-msgid "SendinBlue SMS Options"
-msgstr "Configuration des SMS SendinBlue"
+#: includes/wc-sendinblue-settings.php:664
+msgid "Sendinblue SMS Options"
+msgstr "Configuration des SMS Sendinblue"
 
-#: includes/wc-sendinblue-settings.php:628
-msgid "Enable SendinBlue to send confirmation SMS"
+#: includes/wc-sendinblue-settings.php:672
+msgid "Enable Sendinblue to send confirmation SMS"
 msgstr "Activer Sendinblue pour envoyer des SMS de confirmation"
 
-#: includes/wc-sendinblue-settings.php:630
+#: includes/wc-sendinblue-settings.php:674
 msgid ""
-"Check this box if you want to send SMS notifications through SendinBlue."
+"Check this box if you want to send SMS notifications through Sendinblue."
 msgstr ""
 "Cochez cette case si vous souhaitez envoyer des SMS de notification via "
-"SendinBlue"
+"Sendinblue."
 
-#: includes/wc-sendinblue-settings.php:647
+#: includes/wc-sendinblue-settings.php:691
 msgid "Send SMS after order confirmation"
 msgstr "Envoyer un SMS après la confirmation de commande"
 
-#: includes/wc-sendinblue-settings.php:653
-#: includes/wc-sendinblue-settings.php:686
-#: includes/wc-sendinblue-settings.php:782
+#: includes/wc-sendinblue-settings.php:697
+#: includes/wc-sendinblue-settings.php:730
+#: includes/wc-sendinblue-settings.php:826
 msgid "Sender"
 msgstr "Expéditeur"
 
-#: includes/wc-sendinblue-settings.php:654
-#: includes/wc-sendinblue-settings.php:687
+#: includes/wc-sendinblue-settings.php:698
+#: includes/wc-sendinblue-settings.php:731
 msgid ""
 "This field allows you to customize the SMS sender. The number of characters "
 "is limited to 11 alphanumeric characters. You can't configure your Sender "
@@ -318,21 +343,21 @@ msgstr ""
 "caractèresest limité à 11 caractères alpha-numériques. Vous ne pouvez pas "
 "utiliser de  numéro de téléphone pour personnaliser votre expéditeur."
 
-#: includes/wc-sendinblue-settings.php:656
-#: includes/wc-sendinblue-settings.php:689
-#: includes/wc-sendinblue-settings.php:785
+#: includes/wc-sendinblue-settings.php:700
+#: includes/wc-sendinblue-settings.php:733
+#: includes/wc-sendinblue-settings.php:829
 msgid "Number of characters left:&nbsp;"
 msgstr "Nombre de caractères restants : &nbsp;"
 
-#: includes/wc-sendinblue-settings.php:662
-#: includes/wc-sendinblue-settings.php:695
-#: includes/wc-sendinblue-settings.php:791
-#: includes/wc-sendinblue-settings.php:1032
+#: includes/wc-sendinblue-settings.php:706
+#: includes/wc-sendinblue-settings.php:739
+#: includes/wc-sendinblue-settings.php:835
+#: includes/wc-sendinblue-settings.php:1394
 msgid "Message"
 msgstr "Message"
 
-#: includes/wc-sendinblue-settings.php:663
-#: includes/wc-sendinblue-settings.php:696
+#: includes/wc-sendinblue-settings.php:707
+#: includes/wc-sendinblue-settings.php:740
 msgid ""
 " Create the content of your SMS with the limit of 160-character.Beyond 160 "
 "characters, it will be counted as a second SMS. Thus, if you write  SMS of "
@@ -342,9 +367,9 @@ msgstr ""
 "160 caractères, un second SMS sera compté. Par exemple, si votre message "
 "fait 240 caractères, 2 SMS seront utilisés."
 
-#: includes/wc-sendinblue-settings.php:665
-#: includes/wc-sendinblue-settings.php:698
-#: includes/wc-sendinblue-settings.php:794
+#: includes/wc-sendinblue-settings.php:709
+#: includes/wc-sendinblue-settings.php:742
+#: includes/wc-sendinblue-settings.php:838
 msgid ""
 "Number of SMS used: % &nbsp;&nbsp;&nbsp;Number of characters left: % &nbsp;"
 "&nbsp;&nbsp;Attention: a line break is counted as a single character."
@@ -353,184 +378,345 @@ msgstr ""
 "% &nbsp;&nbsp;&nbsp; Important : un saut de ligne est compté comme un "
 "caractère."
 
-#: includes/wc-sendinblue-settings.php:671
-#: includes/wc-sendinblue-settings.php:704
-#: includes/wc-sendinblue-settings.php:800
+#: includes/wc-sendinblue-settings.php:715
+#: includes/wc-sendinblue-settings.php:748
+#: includes/wc-sendinblue-settings.php:844
 msgid "Send a test SMS"
 msgstr "Envoyer un SMS de test"
 
-#: includes/wc-sendinblue-settings.php:672
-#: includes/wc-sendinblue-settings.php:705
-#: includes/wc-sendinblue-settings.php:775
-#: includes/wc-sendinblue-settings.php:801
+#: includes/wc-sendinblue-settings.php:716
+#: includes/wc-sendinblue-settings.php:749
+#: includes/wc-sendinblue-settings.php:819
+#: includes/wc-sendinblue-settings.php:845
 msgid ""
 "The phone number should be entered without spaces and include the country "
 "code prefix. In this example: 0033663309741, 0033 is the prefix for France "
 "and 06 63 30 97 41 is the mobile number."
 msgstr ""
 
-#: includes/wc-sendinblue-settings.php:674
-#: includes/wc-sendinblue-settings.php:707
-#: includes/wc-sendinblue-settings.php:803
+#: includes/wc-sendinblue-settings.php:718
+#: includes/wc-sendinblue-settings.php:751
+#: includes/wc-sendinblue-settings.php:847
 msgid "Sending a test SMS will be deducted from your SMS credits."
 msgstr "L'envoi d'un SMS de test sera déduit de vos crédits SMS."
 
-#: includes/wc-sendinblue-settings.php:680
+#: includes/wc-sendinblue-settings.php:724
 msgid "Send a SMS after order shipment"
 msgstr "Envoyer un SMS après l'expédition de la commande"
 
-#: includes/wc-sendinblue-settings.php:720
+#: includes/wc-sendinblue-settings.php:764
 msgid ""
 "You want to be notified by e-mail when you do not have enough SMS credits?"
 msgstr ""
 "Souhaitez-vous etre notifié par email en cas de crédits SMS insuffisant ?"
 
-#: includes/wc-sendinblue-settings.php:726
+#: includes/wc-sendinblue-settings.php:770
 msgid "Email"
 msgstr "Email"
 
-#: includes/wc-sendinblue-settings.php:733
+#: includes/wc-sendinblue-settings.php:777
 msgid "Limit"
 msgstr "Limite"
 
-#: includes/wc-sendinblue-settings.php:734
+#: includes/wc-sendinblue-settings.php:778
 msgid "Alert threshold for remaining credits"
 msgstr "Seuil d'alerte pour les crédits restants"
 
-#: includes/wc-sendinblue-settings.php:752
+#: includes/wc-sendinblue-settings.php:796
 msgid "To"
 msgstr "A"
 
-#: includes/wc-sendinblue-settings.php:758
+#: includes/wc-sendinblue-settings.php:802
 msgid "A single contact"
 msgstr "Un seul contact"
 
-#: includes/wc-sendinblue-settings.php:759
+#: includes/wc-sendinblue-settings.php:803
 msgid "All of my WordPress customers"
 msgstr "Tous mes clients WordPress"
 
-#: includes/wc-sendinblue-settings.php:760
+#: includes/wc-sendinblue-settings.php:804
 msgid "Only subscribed customers"
 msgstr "Seulement les clients inscrits"
 
-#: includes/wc-sendinblue-settings.php:774
+#: includes/wc-sendinblue-settings.php:818
 msgid "Contact's Phone Number"
 msgstr "Numéro de téléphone du contact"
 
-#: includes/wc-sendinblue-settings.php:783
+#: includes/wc-sendinblue-settings.php:827
 msgid ""
 "Use this field to customize your SMS sender. This field is limited to 11 "
 "alphanumeric characters and cannot contain a phone number. "
 msgstr ""
 "Utilisez ce champ pour personnaliser l'expéditeur du SMS. Ce champ est "
 "limité à 11 caractères alpha-numériques et ne peut contenir de numéro de "
-"téléphone."
+"téléphone. "
 
-#: includes/wc-sendinblue-settings.php:792
+#: includes/wc-sendinblue-settings.php:836
 msgid ""
 "Write your SMS content with a 160 character limit. Additional charatcters "
 "will be counted as an additional SMS. For example, if you write a SMS "
 "containing 240 characters, it will use two SMS credits and be received as "
 "two messages."
 msgstr ""
-" Tapez le contenu de votre SMS dans la limite de 160 caractères. Au-delà de "
+"Tapez le contenu de votre SMS dans la limite de 160 caractères. Au-delà de "
 "160 caractères, un second SMS sera compté. Par exemple, si votre message "
 "fait 240 caractères, 2 SMS seront utilisés."
 
-#: includes/wc-sendinblue-settings.php:842
+#: includes/wc-sendinblue-settings.php:863
+msgid "Marketing Automation"
+msgstr "Marketing Automation"
+
+#: includes/wc-sendinblue-settings.php:865
+msgid "Enable Sendinblue Marketing automation"
+msgstr "Activer Sendinblue Marketing Automation"
+
+#: includes/wc-sendinblue-settings.php:867
+msgid ""
+"Check this box if you want to use Sendinblue Automation to track your "
+"website activity."
+msgstr ""
+"Si cette option est activée, vous pourrez suivre l'activité de vos visiteurs "
+"sur votre boutique."
+
+#: includes/wc-sendinblue-settings.php:874
+msgid "Marketing Automation & Abandoned Cart"
+msgstr "Marketing Automation & Panier Abandonné"
+
+#: includes/wc-sendinblue-settings.php:885
+msgid "Apps page"
+msgstr "page Apps"
+
+#: includes/wc-sendinblue-settings.php:891
+msgid " of your Sendinblue account."
+msgstr " de votre compte Sendinblue."
+
+#: includes/wc-sendinblue-settings.php:891
+msgid ""
+"<br />Chat is included in Premium plans and higher. Compare Sendinblue plans "
+msgstr ""
+"<br />Le Chat est disponible à partir de l'offre Premium. Comparez les "
+"offres Sendinblue "
+
+#: includes/wc-sendinblue-settings.php:891
+msgid "Make sure that the Chat feature is enabled on the "
+msgstr "Assurez-vous que la fonctionnalité Chat est activée sur la "
+
+#: includes/wc-sendinblue-settings.php:897
+msgid "Enable Sendinblue Chat"
+msgstr "Activer le Chat Sendinblue"
+
+#: includes/wc-sendinblue-settings.php:899
+msgid "Check this box if you want to chat with your visitors."
+msgstr ""
+"Cochez cette case si vous souhaitez vous connecter avec vos visiteurs en "
+"temps réel."
+
+#: includes/wc-sendinblue-settings.php:988
+msgid ""
+"Activate Automation on the Apps page of your Sendinblue account, then click "
+"on the <strong>TRY FOR FREE</strong> button."
+msgstr ""
+"Activez l'Automation sur la page Apps de votre compte Sendinblue, puis "
+"cliquez sur le bouton <strong>ESSAYER GRATUITEMENT</strong>."
+
+#: includes/wc-sendinblue-settings.php:992
+msgid "Activate"
+msgstr "Activer"
+
+#: includes/wc-sendinblue-settings.php:995
+msgid ""
+"Recover lost sales by reminding your customers about the items they've left "
+"in the cart.<br />Simply follow the steps of the pre-made \"Abandoned Cart\" "
+"workflow: "
+msgstr ""
+"Augmentez vos ventes grâce à la fonctionnalité de relance de panier "
+"abandonné de Sendinblue.<br />Suivez simplement les étapes du scénario pré-"
+"créé \"Panier abandonné\" : "
+
+#: includes/wc-sendinblue-settings.php:996
+msgid "Create in Sendinblue"
+msgstr "Créer sur Sendinblue"
+
+#: includes/wc-sendinblue-settings.php:998
+msgid "To know which WooCommerce variables can be used in your email template "
+msgstr ""
+"Pour savoir quelles variables WooCommerce peuvent être utilisées dans votre "
+"template d'email "
+
+#: includes/wc-sendinblue-settings.php:999
+msgid "click here"
+msgstr "cliquez ici"
+
+#: includes/wc-sendinblue-settings.php:1005
+msgid "Abandoned Cart email"
+msgstr "Email de relance de panier abandonné"
+
+#: includes/wc-sendinblue-settings.php:1021
+msgid ""
+"Answer questions from leads and customers in real time, directly from your "
+"Sendinblue Chat!"
+msgstr ""
+"Répondez aux questions de vos prospects et clients en temps réel, "
+"directement depuis le Chat Sendinblue!"
+
+#: includes/wc-sendinblue-settings.php:1022
+msgid "Chat in Sendinblue"
+msgstr "Chattez sur Sendinblue"
+
+#: includes/wc-sendinblue-settings.php:1039
+#: includes/wc-sendinblue-settings.php:1043
+msgid "Custom messages"
+msgstr "Messages personnalisés"
+
+#: includes/wc-sendinblue-settings.php:1049
+msgid "Customize welcome and offline messages"
+msgstr "Personnalisez les messages de bienvenue et hors ligne"
+
+#: includes/wc-sendinblue-settings.php:1051
+msgid ""
+"Check this box if you want to customize the welcome and offline messages "
+"displayed to your visitors within the Chat. The default messages depend on "
+"your visitors browser language. Custom messages will be identical for all "
+"languages."
+msgstr ""
+"Cochez cette case si vous souhaitez personnaliser les messages de bienveue "
+"et hors ligne affiché à vos visiteurs dans le chatbox. Les messages par "
+"défaut dépendent de la langue du navigateur de vos visiteurs. Si vous "
+"choisissez de personnaliser vos messages, ils seront identiques pour toutes "
+"les langues."
+
+#: includes/wc-sendinblue-settings.php:1062
+msgid "Welcome message"
+msgstr "Message de bienvenue"
+
+#: includes/wc-sendinblue-settings.php:1065
+msgid "For example: Hello, how can we help you?"
+msgstr "Exemple : Bonjour, comment puis-je vous aider ?"
+
+#: includes/wc-sendinblue-settings.php:1069
+msgid "Offline message"
+msgstr "Message hors ligne"
+
+#: includes/wc-sendinblue-settings.php:1072
+msgid ""
+"For example: We are currently offline. In order to answer you, please "
+"indicate your email in your messages."
+msgstr ""
+"Exemple : Nous sommes actuellement hors ligne. Laissez votre email et nous "
+"vous répondrons rapidement."
+
+#: includes/wc-sendinblue-settings.php:1087
 msgid "Statistics"
 msgstr "Statistiques"
 
-#: includes/wc-sendinblue-settings.php:850
+#: includes/wc-sendinblue-settings.php:1095
 msgid "Email Templates"
 msgstr "Templates Email"
 
-#: includes/wc-sendinblue-settings.php:851
+#: includes/wc-sendinblue-settings.php:1096
 msgid "Sent"
 msgstr "Envoyés"
 
-#: includes/wc-sendinblue-settings.php:852
+#: includes/wc-sendinblue-settings.php:1097
 msgid "Deliverability Rate"
 msgstr "Taux de délivrabilité"
 
-#: includes/wc-sendinblue-settings.php:853
+#: includes/wc-sendinblue-settings.php:1098
 msgid "Open Rate"
 msgstr "Taux d'ouverture"
 
-#: includes/wc-sendinblue-settings.php:854
+#: includes/wc-sendinblue-settings.php:1099
 msgid "Click Rate"
 msgstr "Taux de clic"
 
-#: includes/wc-sendinblue-settings.php:884
+#: includes/wc-sendinblue-settings.php:1218
+msgid ""
+"Match the WooCommerce Customers attributes with your Sendinblue contacts "
+"attributes"
+msgstr ""
+
+#: includes/wc-sendinblue-settings.php:1231
 msgid "Enable Customer Notifications"
 msgstr "Activer les notifications Client"
 
-#: includes/wc-sendinblue-settings.php:889
+#: includes/wc-sendinblue-settings.php:1236
 msgid "Order confirmation"
 msgstr "Confirmation de commande"
 
-#: includes/wc-sendinblue-settings.php:890
+#: includes/wc-sendinblue-settings.php:1237
 msgid "Order shipment"
 msgstr "Expédition de commande"
 
-#: includes/wc-sendinblue-settings.php:906
+#: includes/wc-sendinblue-settings.php:1253
 msgid "Enable Admin Notifications"
 msgstr "Activer les notifications Admin"
 
-#: includes/wc-sendinblue-settings.php:912
+#: includes/wc-sendinblue-settings.php:1259
 msgid "SMS credit shortage"
 msgstr "Crédit SMS insuffisant"
 
-#: includes/wc-sendinblue-settings.php:931
+#: includes/wc-sendinblue-settings.php:1278
 msgid "Notification Activation"
 msgstr "Activation des notifications"
 
-#: includes/wc-sendinblue-settings.php:936
-#: includes/wc-sendinblue-settings.php:986
+#: includes/wc-sendinblue-settings.php:1283
+#: includes/wc-sendinblue-settings.php:1340
 msgid "New order"
 msgstr "Nouvelle commande"
 
-#: includes/wc-sendinblue-settings.php:937
-#: includes/wc-sendinblue-settings.php:987
+#: includes/wc-sendinblue-settings.php:1284
+#: includes/wc-sendinblue-settings.php:1341
 msgid "Processing order"
 msgstr "Commande en cours"
 
-#: includes/wc-sendinblue-settings.php:938
-#: includes/wc-sendinblue-settings.php:990
+#: includes/wc-sendinblue-settings.php:1285
+#: includes/wc-sendinblue-settings.php:1344
 msgid "Refunded order"
 msgstr "Commande remboursée"
 
-#: includes/wc-sendinblue-settings.php:941
-msgid "Canceled order"
-msgstr "Commande annulée"
-
-#: includes/wc-sendinblue-settings.php:942
-#: includes/wc-sendinblue-settings.php:994
-msgid "Completed order"
-msgstr "Commande terminée"
-
-#: includes/wc-sendinblue-settings.php:943
-#: includes/wc-sendinblue-settings.php:995
-msgid "New account"
-msgstr "Nouveau compte"
-
-#: includes/wc-sendinblue-settings.php:981
-msgid "SendinBlue Templates"
-msgstr "Templates SendinBlue"
-
-#: includes/wc-sendinblue-settings.php:991
+#: includes/wc-sendinblue-settings.php:1288
+#: includes/wc-sendinblue-settings.php:1345
 msgid "Cancelled order"
 msgstr "Commande annulée"
 
-#: includes/wc-sendinblue-settings.php:998
+#: includes/wc-sendinblue-settings.php:1289
+#: includes/wc-sendinblue-settings.php:1348
+msgid "Completed order"
+msgstr "Commande terminée"
+
+#: includes/wc-sendinblue-settings.php:1290
+#: includes/wc-sendinblue-settings.php:1356
+msgid "New account"
+msgstr "Nouveau compte"
+
+#: includes/wc-sendinblue-settings.php:1293
+#: includes/wc-sendinblue-settings.php:1352
+msgid "Order on-hold"
+msgstr ""
+
+#: includes/wc-sendinblue-settings.php:1294
+#: includes/wc-sendinblue-settings.php:1349
+msgid "Failed order"
+msgstr ""
+
+#: includes/wc-sendinblue-settings.php:1295
+#: includes/wc-sendinblue-settings.php:1353
+msgid "Customer note"
+msgstr ""
+
+#: includes/wc-sendinblue-settings.php:1335
+msgid "Sendinblue Templates"
+msgstr "Templates Sendinblue"
+
+#: includes/wc-sendinblue-settings.php:1360
 msgid ""
 "The default WooCommerce template will be used for notifications without an "
-"active SendinBlue template."
+"active Sendinblue template."
 msgstr ""
 "Sans template Sendinblue actif, le template WooCommerce par défaut sera "
 "utilisé pour les notifications."
 
-#: includes/wc-sendinblue-settings.php:1016
+#: includes/wc-sendinblue-settings.php:1378
 #, php-format
 msgid ""
 "Please copy/paste comma-separated email addresses.%s If you want to send a "
@@ -541,7 +727,7 @@ msgstr ""
 "vous souhaitez envoyer une campagne à plus de 1000 adresses emails, nous "
 "vous  conseillons d'envoyer directement votre campagne depuis %s."
 
-#: includes/wc-sendinblue-settings.php:1036
+#: includes/wc-sendinblue-settings.php:1398
 #, php-format
 msgid ""
 "> You can insert HTML or simple text in the text input.%s > You must have "
@@ -554,81 +740,81 @@ msgstr ""
 "variable {} dans le footer pour créer une campagne valide.%s Il est "
 "important que votre contact puisse se désinscrire de votre liste."
 
-#: includes/wc-sendinblue-settings.php:1041
+#: includes/wc-sendinblue-settings.php:1403
 msgid "Send a test email"
 msgstr "Envoyer un email de test"
 
-#: includes/wc-sendinblue-settings.php:1046 woocommerce-sendinblue.php:227
+#: includes/wc-sendinblue-settings.php:1408 woocommerce-sendinblue.php:291
 msgid "Send"
 msgstr "Envoyer"
 
-#: includes/wc-sendinblue-settings.php:1051
+#: includes/wc-sendinblue-settings.php:1413
 msgid "Send My Campaign"
 msgstr "Envoyer ma campagne"
 
-#: includes/wc-sendinblue-settings.php:1052
-#: includes/wc-sendinblue-settings.php:1077
+#: includes/wc-sendinblue-settings.php:1414
+#: includes/wc-sendinblue-settings.php:1439
 #, php-format
 msgid "You can follow sending progress and statistics from your %s account"
 msgstr ""
 "Vous pouvez suivre la progression de l'envoi et les statistiques depuis "
 "votre %s compte"
 
-#: includes/wc-sendinblue-settings.php:1076
+#: includes/wc-sendinblue-settings.php:1438
 msgid "Send my campaign"
 msgstr "Envoyer ma campagne"
 
-#: includes/wc-sendinblue-sms.php:220
-msgid "Hello! This message has been sent using SendinBlue"
-msgstr "Bonjour! Ce message a été envoyé en utilisant SendinBlue"
+#: includes/wc-sendinblue-sms.php:230
+msgid "Hello! This message has been sent using Sendinblue"
+msgstr "Bonjour! Ce message a été envoyé en utilisant Sendinblue"
 
-#: includes/wc-sendinblue-smtp.php:181
+#: includes/wc-sendinblue-smtp.php:186
 msgid "Please confirm subscription"
 msgstr "Veuillez confirmer votre inscription"
 
-#: includes/wc-sendinblue.php:321
+#: includes/wc-sendinblue.php:319
 msgid "Thank you for subscribing"
 msgstr "Merci pour votre inscription"
 
-#: includes/wc-sendinblue.php:341
+#: includes/wc-sendinblue.php:339
 msgid "You have just subscribed to the newsletter of "
 msgstr "Vous venez de vous inscrire à la newsletter de "
 
-#: includes/wc-sendinblue.php:343
-msgid "-SendinBlue"
-msgstr "-SendinBlue"
+#: includes/wc-sendinblue.php:341
+msgid "-Sendinblue"
+msgstr "-Sendinblue"
 
-#: includes/wc-sendinblue.php:604
+#: includes/wc-sendinblue.php:612
 msgid "Please install curl on site to use sendinblue plugin."
 msgstr ""
-"Veuillez installer curl sur votre site pour utiliser le plugin SendinBlue"
+"Veuillez installer curl sur votre site pour utiliser le plugin Sendinblue."
 
-#: includes/wc-sendinblue.php:606
+#: includes/wc-sendinblue.php:614
 msgid "Curl error."
-msgstr "Erreur Curl"
+msgstr "Erreur Curl."
 
-#: includes/wc-sendinblue.php:648
+#: includes/wc-sendinblue.php:658
 msgid "Please input correct information."
-msgstr "Veuillez entrer des informations valides"
+msgstr "Veuillez entrer des informations valides."
 
-#: woocommerce-sendinblue.php:38
+#: woocommerce-sendinblue.php:47
 #, php-format
 msgid ""
-"%sWooCommerce SendinBlue is inactive.%s This version requires WooCommerce "
+"%sWooCommerce Sendinblue is inactive.%s This version requires WooCommerce "
 "2.1 or newer. Please %supdate WooCommerce to version 2.1 or newer%s"
 msgstr ""
 "%s WooCommerce Sendinblue est inactif.%s Cette version nécessite WooCommerce "
 "2.1 ou plus. Veuillez %smettre à jour la version WooCommerce à 2.1 ou plus%s"
 
-#: woocommerce-sendinblue.php:209
+#: woocommerce-sendinblue.php:273
 msgid "Logout"
 msgstr "Se déconnecter"
 
-#: woocommerce-sendinblue.php:213
+#: woocommerce-sendinblue.php:277
 msgid "Login"
 msgstr "Se connecter"
 
-#: woocommerce-sendinblue.php:223
+#: woocommerce-sendinblue.php:287
 #, php-format
 msgid ""
 "If you want to personalize the SMS, you can use the variables below:%s - For "
@@ -640,75 +826,97 @@ msgstr ""
 "utilisez {last_name}%s - pour le montant de commande, utilisez "
 "{order_price}%s - pour la date de commande, utilisez {order_date}"
 
-#: woocommerce-sendinblue.php:228
+#: woocommerce-sendinblue.php:292
 msgid "Sending"
 msgstr "Envoi"
 
-#: woocommerce-sendinblue.php:229
+#: woocommerce-sendinblue.php:293
 msgid "Send the campaign"
 msgstr "Envoyer la campagne"
 
-#: woocommerce-sendinblue.php:230
+#: woocommerce-sendinblue.php:294
 msgid "Message has not been sent successfully."
-msgstr "Le message n'a pas pu etre envoyé avec succès"
+msgstr "Le message n'a pas pu etre envoyé avec succès."
 
-#: woocommerce-sendinblue.php:231
+#: woocommerce-sendinblue.php:295
 msgid "Message has not been sent successfully. Please check format of contacts"
 msgstr ""
 "Le message n'a pas pu etre envoyé avec succès. Veuillez vérifier le format "
 "de vos contacts"
 
-#: woocommerce-sendinblue.php:232
+#: woocommerce-sendinblue.php:296
 msgid "Message has been sent successfully."
-msgstr "Le message n'a pas pu etre envoyé avec succès"
+msgstr "Le message n'a pas pu etre envoyé avec succès."
 
-#: woocommerce-sendinblue.php:333
-msgid "SendinBlue error: "
-msgstr "Erreur SendinBlue"
+#: woocommerce-sendinblue.php:397
+msgid "Sendinblue error: "
+msgstr "Erreur Sendinblue: "
 
-#: woocommerce-sendinblue.php:358
+#: woocommerce-sendinblue.php:422
 msgid ""
-"You don't have enough credits to send email through <b>SendinBlue SMTP</b>. "
+"You don't have enough credits to send email through <b>Sendinblue SMTP</b>. "
 msgstr ""
 "Vous n'avez pas suffisament de crédit pour envoyer des emails avec le "
-"<b>SMTP SendinBlue</b>."
+"<b>SMTP Sendinblue</b>. "
 
-#: woocommerce-sendinblue.php:625
-msgid "Notification of your credits"
-msgstr "Notification de crédits"
-
-#: woocommerce-sendinblue.php:634
-msgid "Once Weekly"
-msgstr "Une fois par semaine"
-
-#: woocommerce-sendinblue.php:708
-#, php-format
-msgid "The attribute %s is duplicated. You can select one at a time."
-msgstr "L'attribut %s existe déjà. Vous pouvez n'en sélectionner qu'un à la fois"
-
-#: woocommerce-sendinblue.php:735
-msgid "There is not any user in the roles."
-msgstr "Il n'y a pas d'utilisateur ayant ce(s) role(s)."
-
-#: woocommerce-sendinblue.php:576
-msgid "Products"
-msgstr "Produits"
-
-#: woocommerce-sendinblue.php:576
-msgid "Quantity"
-msgstr "Quantité"
-
-#: woocommerce-sendinblue.php:576
+#: woocommerce-sendinblue.php:702
 msgid "Price"
 msgstr "Prix"
 
-#: includes/wc-sendinblue-settings.php:552
-msgid ""
-"To display the Opt-in checkbox under the \"Terms & conditions\" checkbox, "
-"you should set the \"Terms & Conditions\" parameter in the WooCommerce checkout settings."
+#: woocommerce-sendinblue.php:702
+msgid "Products"
+msgstr "Produits"
+
+#: woocommerce-sendinblue.php:702
+msgid "Quantity"
+msgstr "Quantité"
+
+#: woocommerce-sendinblue.php:856
+msgid "Notification of your credits"
+msgstr "Notification de crédits"
+
+#: woocommerce-sendinblue.php:865
+msgid "Once Weekly"
+msgstr "Une fois par semaine"
+
+#: woocommerce-sendinblue.php:940
+#, php-format
+msgid "The attribute %s is duplicated. You can select one at a time."
 msgstr ""
-"Si vous souhaitez afficher la checkbox Opt-in sous la checkbox \"Conditions générales\", "
-"vous devez définir cette dernière depuis les paramètres de commande WooCommerce"
+"L'attribut %s existe déjà. Vous pouvez n'en sélectionner qu'un à la fois."
+
+#: woocommerce-sendinblue.php:968
+msgid "There is not any user in the roles."
+msgstr "Il n'y a pas d'utilisateur ayant ce(s) role(s)."
+
+#: woocommerce-sendinblue.php:980
+msgid ""
+"You cannot to use Sendinblue SMTP now because wp_mail has been declared by "
+"another process or plugin. "
+msgstr ""
+
+#~ msgid "NAME"
+#~ msgstr "NOM"
+
+#~ msgid "SURNAME"
+#~ msgstr "PRENOM"
+
+#~ msgid "SMS URL"
+#~ msgstr "URL SMS"
+
+#~ msgid "You have %s existing users. Do you want to add them to Sendinblue?"
+#~ msgstr ""
+#~ "Vous avez %s contacts existants. Voulez-vous les ajouter à Sendinblue ?"
+
+#~ msgid ""
+#~ "Where to display the opt-in checkbox on checkout page (under Billing info "
+#~ "or Order info)."
+#~ msgstr ""
+#~ "Positionnement de la checkbox sur la page de paiement (sous les "
+#~ "informations de facturation ou sous les informations de commande)"
+
+#~ msgid "Canceled order"
+#~ msgstr "Commande annulée"
 
 #~ msgid "Users Synchronisation"
 #~ msgstr "Synchronisation des utilisateurs"
@@ -745,9 +953,6 @@ msgstr ""
 
 #~ msgid "Do you want to import all orders?"
 #~ msgstr "Souhaitez-vous importer toutes les commandes ?"
-
-#~ msgid "Sendinblue"
-#~ msgstr "Sendinblue"
 
 #~ msgid "Order Processing"
 #~ msgstr "Order Processing"

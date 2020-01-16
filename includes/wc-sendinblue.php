@@ -157,7 +157,7 @@ class WC_Sendinblue {
     }
 
     /**
-     * Get SendinBlue email templates regarding to settings
+     * Get Sendinblue email templates regarding to settings
      */
     static function get_wc_templates(){
         $customizations = get_option('wc_sendinblue_settings', array());
@@ -338,7 +338,7 @@ class WC_Sendinblue {
                                     <br>
                                     <?php echo __('You have just subscribed to the newsletter of ', 'wc_sendinblue') . $site_domain . ' .'; ?>
                                     <br><br>
-                                    <?php _e('-SendinBlue', 'wc_sendinblue'); ?></div>
+                                    <?php _e('-Sendinblue', 'wc_sendinblue'); ?></div>
                             </td>
                         </tr>
                         </tbody>
@@ -638,10 +638,11 @@ class WC_Sendinblue {
                     'ws_email_templates_enable' => 'no',
                     'ws_sms_enable' => 'no',
                     'ws_marketingauto_enable' => 'no', // BG20190425
+                    'ws_chat_enable' => 'no', // BG20190819
                 );
                 update_option('wc_sendinblue_settings', $customizations);
 
-                // Create woocommerce attributes on SendinBlue
+                // Create woocommerce attributes on Sendinblue
                 $data = array(
                     "type" => "transactional",
                     "data" => array('ORDER_ID' => 'ID', 'ORDER_DATE' => 'DATE', 'ORDER_PRICE' => 'NUMBER')
