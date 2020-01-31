@@ -205,3 +205,6 @@ If you need some assistance, please post an issue in the “Support” tab or se
 = 1.2.19 =
 * Added new feature abandoned cart and chat feature.
 
+= 1.2.20 =
+* Fixed issue with Item price in order_updated event
+* Added disclaimer message

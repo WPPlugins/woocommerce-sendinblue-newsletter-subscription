@@ -956,3 +956,9 @@ msgstr ""
 
 #~ msgid "Order Processing"
 #~ msgstr "Order Processing"
+
+#: includes/wc-sendinblue-settings.php:868
+msgid ""
+"Check this box to insert the Sendinblue Tracker javascript snippet to your website code so you can track your website activity with Sendinblue Automation. Learn more about the Sendinblue Tracker "
+msgstr ""
+"Cochez cette case si vous souhaitez utiliser Sendinblue Automation pour tracker l'activité sur votre site. Pour rendre le tracking possible, nous installons le tracker de Sendinblue sur votre site. Apprenez-en plus sur le tracker de Sendinblue "

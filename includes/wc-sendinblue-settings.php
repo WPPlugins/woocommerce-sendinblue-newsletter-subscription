@@ -858,13 +858,14 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
         $this->ma_status = WC_Sendinblue_API::get_ma_status();
         $maArray = array();
         if ($this->ma_status == 'enabled') {
+            $tracker_help_link = '<a href="https://developers.sendinblue.com/docs/gettings-started-with-sendinblue-tracker?utm_source=woocommerce_plugin&utm_medium=plugin&utm_campaign=module_link" target="_blank">' .__('here', 'wc_sendinblue') . '</a>';
             $maArray = array(
                 'id' => 'ws_marketingauto_enable',
                 'title' => __( 'Marketing Automation', 'wc_sendinblue' ),
                 'type' => 'checkbox',
                 'desc' => __( 'Enable Sendinblue Marketing automation', 'wc_sendinblue' ),
                 'default' => 'no',
-                'desc_tip' => __( 'Check this box if you want to use Sendinblue Automation to track your website activity.', 'wc_sendinblue' ),
+                'desc_tip' => __( 'Check this box to insert the Sendinblue Tracker javascript snippet to your website code so you can track your website activity with Sendinblue Automation. Learn more about the Sendinblue Tracker ', 'wc_sendinblue' ). $tracker_help_link . '.',            
             );
         } else {
             $GLOBALS['hide_save_button'] = true;

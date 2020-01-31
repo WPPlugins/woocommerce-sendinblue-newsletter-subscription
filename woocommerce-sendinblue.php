@@ -4,7 +4,7 @@
  * Description: Allow users to subscribe to your newsletter via the checkout page and a client to send SMS campaign.
  * Author: Sendinblue
  * Author URI: https://www.sendinblue.com/?r=wporg
- * Version: 1.2.19
+ * Version: 1.2.20
  * Requires at least: 4.3
  * Tested up to: 5.0.3
  *
@@ -1160,8 +1160,9 @@ if(!class_exists('WC_Sendinblue_Integration')) {
                 $item->category = implode(',', $cats_array);
                 $item->variant_id = !empty($cartitem['variation_id']) ? $cartitem['variation_id'] : ''; 
                 $item->variant_name = implode(',', $cartitem['variation']); 
-                $item->price = !empty($cartitem['line_total']) ? $cartitem['line_total'] : 0;  
                 $item->quantity = !empty($cartitem['quantity']) ? $cartitem['quantity'] : 0; 
+                $unit_price = $cartitem['data']->is_on_sale() ? $cartitem['data']->get_sale_price() : $cartitem['data']->get_regular_price();
+                $item->price = (int) $unit_price * $item->quantity;
                 $image_full = $cartitem['data']->get_image('woocommerce_single');
                 $dom = new DOMDocument;
                 @$dom->loadHTML($image_full);
