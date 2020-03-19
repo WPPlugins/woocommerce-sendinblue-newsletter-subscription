@@ -4,12 +4,12 @@
  * Description: Allow users to subscribe to your newsletter via the checkout page and a client to send SMS campaign.
  * Author: Sendinblue
  * Author URI: https://www.sendinblue.com/?r=wporg
- * Version: 1.2.20
+ * Version: 1.2.21
  * Requires at least: 4.3
  * Tested up to: 5.0.3
  *
  * WC requires at least: 2.1
- * WC tested up to: 3.4.4
+ * WC tested up to: 4.0.0
  * License: GPLv2 or later
  */
 /*

@@ -2,7 +2,7 @@
 Contributors: neeraj_slit
 Tags: woocommerce email, woocommerce SMS, woocommerce text message, woocommerce sendinblue, ecommerce email confirmation, ecommerce sms confirmation, ecommerce statistics, woocommerce Add-on, confirmation emails, confirmation text message, email autoresponder 
 Requires at least: 4.3.1
-Tested up to: 5.2.2
+Tested up to: 5.3.2
 Stable tag: trunk
 License: GNU General Public License v2.0 or later
 
@@ -208,3 +208,7 @@ If you need some assistance, please post an issue in the “Support” tab or se
 = 1.2.20 =
 * Fixed issue with Item price in order_updated event
 * Added disclaimer message
+
+= 1.2.21 =
+* Added compatible version for wordpress and woocommerce
+
