@@ -969,6 +969,14 @@ class Mailin_Woo
         $data['partner'] = $partner;
         $this->curlRequest($data);
     }
+    
+    /**	
+     * Get default config of user	
+     */	
+    public function getPluginConfig()	
+    {	
+        return $this->get("account/plugin_config", "");	
+    }	
     /**
      *  CURL function to send request to the Sendinblue API server
      */

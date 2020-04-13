@@ -4,7 +4,7 @@
  * Description: Allow users to subscribe to your newsletter via the checkout page and a client to send SMS campaign.
  * Author: Sendinblue
  * Author URI: https://www.sendinblue.com/?r=wporg
- * Version: 1.2.21
+ * Version: 1.2.22
  * Requires at least: 4.3
  * Tested up to: 5.0.3
  *
@@ -473,13 +473,19 @@ if(!class_exists('WC_Sendinblue_Integration')) {
                         }
                     }
                 }
-                if( version_compare( get_option( 'woocommerce_db_version'), '3.0', '>=' )){
+                $client_config_data = WC_Sendinblue_API::get_plugin_config();
+                if (isset($client_config_data['data']['date_format']) && $client_config_data['data']['date_format'] == 'dd-mm-yyyy') {
+                    $date_format = 'd-m-Y';
+                } else {
+                    $date_format = 'm-d-Y';
+                }
+                    if( version_compare( get_option( 'woocommerce_db_version'), '3.0', '>=' )){
                     $info = array_merge($info, array(
                         /* woocommerce attrs */
                         //'PRICE' => $order->order_total,
                         //'PAYMENT METHOD' => $order->payment_method_title,
                         'ORDER_ID' => $id,
-                        'ORDER_DATE' => date('d-m-Y', strtotime($order->get_date_created())),
+                        'ORDER_DATE' => date($date_format, strtotime($order->get_date_created())),
                         'ORDER_PRICE' => $order->get_total(),
                     )) ;
                     $subscribe_email = $order->get_billing_email();
@@ -490,7 +496,7 @@ if(!class_exists('WC_Sendinblue_Integration')) {
                         //'PRICE' => $order->order_total,
                         //'PAYMENT METHOD' => $order->payment_method_title,
                         'ORDER_ID' => $id,
-                        'ORDER_DATE' => strtotime( $order->order_date),
+                        'ORDER_DATE' => date($date_format, strtotime($order->order_date)),
                         'ORDER_PRICE' => $order->order_total,
                     )) ;
                     $subscribe_email = $order->billing_email;
@@ -1119,12 +1125,17 @@ if(!class_exists('WC_Sendinblue_Integration')) {
          */
         public function ws_checkout_completed($order_id) {
             $email_id = $this->get_email_id();
-			// if this is a guest user (not logged in) then here we can take his email from order data
-			if ($email_id == '') { $email_id = $data->data->billing_address->email; }
-			if ($email_id != '') { $this->set_email_id_cookie($email_id); }
-			
+						
 			$tracking_event_type = 'order_completed';
             $data = $this->get_tracking_data_order($order_id);
+
+            // if this is a guest user (not logged in) or user is LoggedIn (LoggedIn as administrator) then here we can take his email from order data
+            if (!$this->is_user_logged_in() || $this->is_administrator() ) { 
+                $email_id = $data->data->billing_address->email; 
+            }
+            
+			if ($email_id != '') { $this->set_email_id_cookie($email_id); }
+
 			$tracking_event_data = json_encode($data, JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_APOS | JSON_UNESCAPED_SLASHES);
 			
             $code = $this->build_event_code('track', $tracking_event_type, $email_id, $tracking_event_data, 'ws_disable_next_event_cart_deleted = 1;');
@@ -1258,7 +1269,7 @@ if(!class_exists('WC_Sendinblue_Integration')) {
 		 * Actions performed after user login
 		 */		
 		public function wp_login_action($username, $obj_WP_User) {
-			if (!empty(trim($obj_WP_User->data->user_email))) {
+			if (!empty(trim($obj_WP_User->data->user_email)) && !$this->is_administrator($obj_WP_User)) {
 				$this->set_email_id_cookie(trim($obj_WP_User->data->user_email));
 			}
 		}
@@ -1268,7 +1279,9 @@ if(!class_exists('WC_Sendinblue_Integration')) {
         public function set_email_id_cookie($email = '') {
             if ($email == '') { // try to find from logged user
 	            $current_user = wp_get_current_user();
-	            if ($current_user->ID != 0) { $email = $current_user->user_email; }
+	            if ($current_user->ID != 0 && !$this->is_administrator($current_user)) { 
+                    $email = $current_user->user_email; 
+                }
 			}
 			if ($email != '') { setcookie("email_id", $_COOKIE['email_id'] = $email, time() + 86400, "/"); }
         }
@@ -1278,7 +1291,13 @@ if(!class_exists('WC_Sendinblue_Integration')) {
         public function get_email_id() {
             $found_email_id = '';
             $current_user = wp_get_current_user();
-            if ($current_user->ID == 0) { // try to find in cookies
+            if($this->is_administrator($current_user)) {
+                // try to find in cookies and also cookie email_id should not be equal to admin email 
+                if (isset($_COOKIE['email_id']) && $_COOKIE['email_id'] != '' && $current_user->user_email != $_COOKIE['email_id']) {
+                    $found_email_id = $_COOKIE['email_id'];         
+                }
+            } elseif ($current_user->ID == 0 ) { 
+                // try to find in cookies
                 if (isset($_COOKIE['email_id']) && $_COOKIE['email_id'] != '') {
                     $found_email_id = $_COOKIE['email_id'];         
                 }
@@ -1301,6 +1320,18 @@ if(!class_exists('WC_Sendinblue_Integration')) {
 
         // Marketing automation fns end  
         
+        // check if logged in user is administrator
+        public function is_administrator($wp_user = null) {
+            if(!$wp_user) {
+                $wp_user = wp_get_current_user();
+            }
+            return !empty($wp_user->roles) && in_array('administrator', $wp_user->roles);
+        }
+         // check if any user is logged in
+         public function is_user_logged_in() {
+            $current_user = wp_get_current_user();
+            return  $current_user->ID;
+         }
     }
 
     /**

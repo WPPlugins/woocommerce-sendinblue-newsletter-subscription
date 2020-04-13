@@ -212,3 +212,6 @@ If you need some assistance, please post an issue in the “Support” tab or se
 = 1.2.21 =
 * Added compatible version for wordpress and woocommerce
 
+= 1.2.22 =
+* cart deleted event fire issue and date format issue has been fixed.
+

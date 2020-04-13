@@ -192,7 +192,14 @@ class WC_Sendinblue_API
         $res = $mailin->import_users($data);
         return $res;
     }
-
+    public static function get_plugin_config()
+    {
+        $general_settings = get_option('ws_main_option');
+        $access_key = isset($general_settings['access_key']) ? $general_settings['access_key'] : '';
+        $mailin = new Mailin_Woo(WC_Sendinblue::sendinblue_api_url, $access_key);
+        $config = $mailin->getPluginConfig();
+        return $config;
+    }
     /* remove all transients */
     public static function remove_transients(){
         // remove transients
