@@ -4,7 +4,7 @@
  * Description: Allow users to subscribe to your newsletter via the checkout page and a client to send SMS campaign.
  * Author: Sendinblue
  * Author URI: https://www.sendinblue.com/?r=wporg
- * Version: 1.2.22
+ * Version: 1.2.23
  * Requires at least: 4.3
  * Tested up to: 5.0.3
  *
@@ -1173,7 +1173,7 @@ if(!class_exists('WC_Sendinblue_Integration')) {
                 $item->variant_name = implode(',', $cartitem['variation']); 
                 $item->quantity = !empty($cartitem['quantity']) ? $cartitem['quantity'] : 0; 
                 $unit_price = $cartitem['data']->is_on_sale() ? $cartitem['data']->get_sale_price() : $cartitem['data']->get_regular_price();
-                $item->price = (int) $unit_price * $item->quantity;
+                $item->price = round($unit_price * $item->quantity, 2);
                 $image_full = $cartitem['data']->get_image('woocommerce_single');
                 $dom = new DOMDocument;
                 @$dom->loadHTML($image_full);
@@ -1247,7 +1247,7 @@ if(!class_exists('WC_Sendinblue_Integration')) {
                 $variation = new WC_Product_Variation( $item->variant_id );
                 $attributes = $variation->get_attributes();
                 $item->variant_name = $item->variant_name = implode(',', $attributes);
-                $item->price = (int) $orderitem->get_total(); 
+                $item->price = round($orderitem->get_total(), 2); 
                 $item->quantity = (int) $orderitem->get_quantity(); 
                 $image_full = $product->get_image('woocommerce_single');
                 $dom = new DOMDocument;

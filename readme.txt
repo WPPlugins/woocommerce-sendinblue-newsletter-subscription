@@ -213,5 +213,7 @@ If you need some assistance, please post an issue in the “Support” tab or se
 * Added compatible version for wordpress and woocommerce
 
 = 1.2.22 =
-* cart deleted event fire issue and date format issue has been fixed.
+* Guest checkout issue and date format issue has been fixed.
 
+= 1.2.23 =
+* Price in order_completed event changed to Float from Int.
