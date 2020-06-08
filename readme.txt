@@ -217,3 +217,6 @@ If you need some assistance, please post an issue in the “Support” tab or se
 
 = 1.2.23 =
 * Price in order_completed event changed to Float from Int.
+
+= 1.2.24 =
+*Updated the users count function to avoid Error.

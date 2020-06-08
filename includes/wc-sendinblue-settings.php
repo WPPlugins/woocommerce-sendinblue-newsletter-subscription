@@ -398,14 +398,25 @@ class WC_Sendinblue_Settings extends WC_Settings_Page {
 
         );
         //Users Sync part
-        $users = get_users(array('role' => 'customer'));
-        $currentUsers = count($users); //count_users();
+        $users = count_users();
+        if(!empty($users['avail_roles']['customer'])) {
+            $currentUsers = $users['avail_roles']['customer'];
+        }
+        else {
+            $currentUsers = 0;
+        }
+
         $isSynced = get_option('ws_sync_users', '0');
         $disabled = '';
-        if ($isSynced != $currentUsers) {
+        if ($currentUsers == 0){
+            $desc = __('You have 0 existing customers.','wc_sendinblue');
+            $disabled = 'disabled';
+        }
+        elseif ($isSynced != $currentUsers) {
             $desc = sprintf(__('You have %s existing customers. Do you want to add them to Sendinblue?', 'wc_sendinblue'), $currentUsers );
-        }else{
-            $desc = __('All your users have been added to a Sendinblue list.','wc_sendinblue');
+        }
+        else{
+            $desc = __('All your customers have been added to a Sendinblue list.','wc_sendinblue');
             $disabled = 'disabled';
         }
         $settings = array(

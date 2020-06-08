@@ -105,14 +105,18 @@ msgstr "Entrez votre clé API Sendinblue en cliquant %s."
 msgid "here"
 msgstr "ici"
 
-#: includes/wc-sendinblue-settings.php:406
+#: includes/wc-sendinblue-settings.php:412
+msgid "You have 0 existing customers."
+msgstr "Vous avez 0 clients existants."
+
+#: includes/wc-sendinblue-settings.php:416
 #, php-format
 msgid "You have %s existing customers. Do you want to add them to Sendinblue?"
-msgstr ""
+msgstr "Vous avez des clients existants de %s. Voulez-vous les ajouter à Sendinblue?"
 
-#: includes/wc-sendinblue-settings.php:408
-msgid "All your users have been added to a Sendinblue list."
-msgstr "Tous vos contacts ont été ajoutés à une liste Sendinblue."
+#: includes/wc-sendinblue-settings.php:419
+msgid "All your customers have been added to a Sendinblue list."
+msgstr "Tous vos clients ont été ajoutés à une liste Sendinblue."
 
 #: includes/wc-sendinblue-settings.php:421
 msgid "You are currently logged in as:"
