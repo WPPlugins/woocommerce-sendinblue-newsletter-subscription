@@ -4,7 +4,7 @@
  * Description: Allow users to subscribe to your newsletter via the checkout page and a client to send SMS campaign.
  * Author: Sendinblue
  * Author URI: https://www.sendinblue.com/?r=wporg
- * Version: 1.2.24
+ * Version: 1.2.25
  * Requires at least: 4.3
  * Tested up to: 5.0.3
  *
@@ -1169,7 +1169,8 @@ if(!class_exists('WC_Sendinblue_Integration')) {
                 $item->id = !empty($cartitem['product_id']) ? $cartitem['product_id'] : '';
                 $cats_array = wp_get_post_terms($item->id, 'product_cat', array('fields' => 'names'));  
                 $item->category = implode(',', $cats_array);
-                $item->variant_id = !empty($cartitem['variation_id']) ? $cartitem['variation_id'] : ''; 
+                $item->variant_id = !empty($cartitem['variation_id']) ? $cartitem['variation_id'] : '';
+                $item->variant_sku = !empty($cartitem['variation_sku']) ? $cartitem['variation_sku'] : ''; 
                 $item->variant_name = implode(',', $cartitem['variation']); 
                 $item->quantity = !empty($cartitem['quantity']) ? $cartitem['quantity'] : 0; 
                 $unit_price = $cartitem['data']->is_on_sale() ? $cartitem['data']->get_sale_price() : $cartitem['data']->get_regular_price();
@@ -1245,6 +1246,7 @@ if(!class_exists('WC_Sendinblue_Integration')) {
                 $item->category = implode(',', $cats_array);
                 $item->variant_id = $orderitem->get_variation_id(); 
                 $variation = new WC_Product_Variation( $item->variant_id );
+                $item->variant_sku = $variation->get_sku();
                 $attributes = $variation->get_attributes();
                 $item->variant_name = $item->variant_name = implode(',', $attributes);
                 $item->price = round($orderitem->get_total(), 2); 

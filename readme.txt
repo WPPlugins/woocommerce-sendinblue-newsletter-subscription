@@ -220,3 +220,6 @@ If you need some assistance, please post an issue in the “Support” tab or se
 
 = 1.2.24 =
 *Updated the users count function to avoid Error.
+
+= 1.2.25 =
+*Added SKU to the list of product attributes sent from WooCommerce to Sendinblue.
